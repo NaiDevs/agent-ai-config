@@ -885,3 +885,5 @@
 - 2026-11-26 | yalo bo | commit | fix(cierres): amplía y ajusta vista previa del cierre (db5d7dcb)
 - 2026-11-28 | yalo fe pos | commit | fix(multimoneda): preserva moneda y tasa en pagos con tarjeta y edición de facturas (02d0bf786)
 - 2026-11-30 | yalo-trackeo | commit | feat(tiempo): configura budget por tablero y estima solicitudes (feat-mcp-servidor)
+
+- 2026-11-30 | yalo-api-stripe | commit | refactor(stripe-facturapendiente): renombra tabla y entidad a nomenclatura dbyaloauth
