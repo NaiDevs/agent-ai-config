@@ -887,3 +887,4 @@
 - 2026-11-30 | yalo-trackeo | commit | feat(tiempo): configura budget por tablero y estima solicitudes (feat-mcp-servidor)
 
 - 2026-11-30 | yalo-api-stripe | commit | refactor(stripe-facturapendiente): renombra tabla y entidad a nomenclatura dbyaloauth
+- 2026-11-30 | yalo-api-stripe | commit | feat(jobs): agrega cron diario para reintentar facturas fiscales pendientes
