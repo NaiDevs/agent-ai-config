@@ -8,6 +8,7 @@
 - 2026-11-18 | yalo fe pos | commit | feat(cierre-caja): consume denominaciones desde BD en lugar de arrays hardcodeados
 - 2026-11-18 | yalo fe pos | commit | feat(pagos): agrega soporte Efectivo EUR en pantalla de métodos y cobro
 - 2026-11-18 | yalo bo | commit | fix(metodos-pago): corrige creación y orden de Efectivo secundario en BO
+- 2026-11-30 | yalo-api-stripe | commit | feat(pagos): agrega idempotency key en todas las llamadas a invoiceService.Pay
 - 2026-11-30 | yalo-api-stripe | commit | fix(webhook): cierra prórrogas pendientes al recuperar suscripción activa (COBRO-164)
 - 2026-11-30 | yalo-api-stripe | commit | feat(facturas): tabla de pendientes y reintento automático de facturas fiscales fallidas (COBRO-165)
 - 2026-11-28 | yalo fe pos | commit | fix(abono): corrige monto pendiente en carrito y aviso falso de cambios
