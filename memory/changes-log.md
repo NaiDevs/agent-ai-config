@@ -891,3 +891,5 @@
 - 2026-11-30 | yalo-api-stripe | commit | refactor(stripe-facturapendiente): renombra tabla y entidad a nomenclatura dbyaloauth
 - 2026-11-30 | yalo-api-stripe | commit | feat(jobs): agrega cron diario para reintentar facturas fiscales pendientes
 - 2026-11-30 | yalo fe pos | commit | feat(devoluciones): expone tasa y moneda secundaria en nota de crédito térmica — T3-003 H30
+- 2026-11-30 | yalo api pos | commit | fix(configuraciones): corrige nombre columna EF para moneda y tasa devolución — T3-004
+- 2026-11-30 | yalo fe pos | commit | fix(configuraciones): agrega MonedaDevolucion y PermitirEditarTasaDevolucion al tipo — T3-004
