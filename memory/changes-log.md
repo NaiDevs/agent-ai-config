@@ -2,6 +2,7 @@
 
 ## Session 84ee29d2-08e4-4345-ad73-d36dc53bb5de
 
+- 2026-12-01 | yalo bo fe | commit | fix(liquidaciones): corrige 4 issues del code review en PR #23
 - 2026-12-01 | yalo bo api | commit | fix(liquidaciones): corrige 5 issues del code review en PR #143
 - 2026-12-01 | yalo fe pos | commit | fix(devoluciones,clientes): oculta tasa/moneda USD con política solo-lempiras; corrige pill categoría — T3-002 H53
 - 2026-11-30 | yalo fe pos | commit | fix(multimoneda): respeta redondeo configurado en BO para moneda secundaria — T2-003
