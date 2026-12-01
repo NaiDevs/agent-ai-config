@@ -900,3 +900,4 @@
 - 2026-11-30 | yalo api pos | commit | fix(configuraciones): corrige nombre columna EF para moneda y tasa devolución — T3-004
 - 2026-11-30 | yalo fe pos | commit | fix(configuraciones): agrega MonedaDevolucion y PermitirEditarTasaDevolucion al tipo — T3-004
 - 2026-12-01 | YaloPOSBackoffice | commit | fix(liquidaciones): corrige filtro de fecha y manejo de recursos (feat/naidelyn/fixes-yalovendo)
+- 2026-12-01 | YaloPOSBackoffice | commit | fix(liquidaciones): corrige fechas y presentaci├│n del detalle (feat/naidelyn/fixes-yalovendo)
