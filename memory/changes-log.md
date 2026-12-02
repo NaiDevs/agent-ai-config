@@ -4,6 +4,8 @@
 
 - 2026-12-01 | yalo bo fe | commit | fix(liquidaciones): corrige 5 issues del segundo code review en PR #23
 - 2026-12-02 | yalo fe pos | commit | feat(multimoneda): cierre avanzado fase 3 — diferencia y apertura por moneda
+- 2026-12-02 | yalo api pos | commit | feat(cierre-caja): agrega TotalSistemaMonedaSecundaria al response del cierre
+- 2026-12-02 | yalo bo fe | commit | fix(devoluciones): clarifica texto del switch de tasa en ajustes
 - 2026-12-01 | yalo bo fe | commit | fix(liquidaciones): corrige 4 issues del code review en PR #23
 - 2026-12-01 | yalo bo api | commit | fix(liquidaciones): corrige 5 issues del code review en PR #143
 - 2026-12-01 | yalo fe pos | commit | fix(devoluciones,clientes): oculta tasa/moneda USD con política solo-lempiras; corrige pill categoría — T3-002 H53
