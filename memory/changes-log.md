@@ -904,3 +904,5 @@
 - 2026-11-30 | yalo fe pos | commit | fix(configuraciones): agrega MonedaDevolucion y PermitirEditarTasaDevolucion al tipo — T3-004
 - 2026-12-01 | YaloPOSBackoffice | commit | fix(liquidaciones): corrige filtro de fecha y manejo de recursos (feat/naidelyn/fixes-yalovendo)
 - 2026-12-01 | YaloPOSBackoffice | commit | fix(liquidaciones): corrige fechas y presentaci├│n del detalle (feat/naidelyn/fixes-yalovendo)
+- 2026-12-02 | YALO-API-POS | commit | fix(cierre): descuenta devoluciones USD sin perder ventas (feat/naidelyn/pagos-multimoneda)
+- 2026-12-02 | YALO-FE-POS | commit | fix(cierre): reconcilia efectivo USD y apertura multimoneda (feat/naidelyn/ticket-cierres)
