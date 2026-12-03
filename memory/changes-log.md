@@ -5,6 +5,9 @@
 - 2026-12-01 | yalo bo fe | commit | fix(liquidaciones): corrige 5 issues del segundo code review en PR #23
 - 2026-12-02 | yalo fe pos | commit | feat(multimoneda): cierre avanzado fase 3 — diferencia y apertura por moneda
 - 2026-12-02 | yalo api pos | commit | feat(cierre-caja): agrega TotalSistemaMonedaSecundaria al response del cierre
+- 2026-12-03 | yalo api pos | commit | fix(facturas): corrige monto en historial y NCs de facturas en USD — YACO-592
+- 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
+- 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
 - 2026-12-02 | yalo bo fe | commit | fix(devoluciones): clarifica texto del switch de tasa en ajustes
 - 2026-12-01 | yalo bo fe | commit | fix(liquidaciones): corrige 4 issues del code review en PR #23
 - 2026-12-01 | yalo bo api | commit | fix(liquidaciones): corrige 5 issues del code review en PR #143
