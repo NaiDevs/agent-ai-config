@@ -915,3 +915,4 @@
 - 2026-12-03 | YALO-FE-POS | commit | fix(facturas): imprime pagos seg├║n moneda configurada (YACO-592) (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | YALO-API-POS | commit | Corrige cambio entre monedas y movimientos del cierre (feat/naidelyn/pagos-multimoneda)
 - 2026-12-03 | YALO-FE-POS | commit | Alinea abonos y comprobante con el cierre multimoneda (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | yalo fe pos | commit | fix(multimoneda): correcciones QA Fase 3 multimoneda (YACO-592)
