@@ -916,3 +916,6 @@
 - 2026-12-03 | YALO-API-POS | commit | Corrige cambio entre monedas y movimientos del cierre (feat/naidelyn/pagos-multimoneda)
 - 2026-12-03 | YALO-FE-POS | commit | Alinea abonos y comprobante con el cierre multimoneda (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): correcciones QA Fase 3 multimoneda (YACO-592)
+- 2026-12-03 | YALO-FE-POS | commit | Corrige abonos multimoneda, documentos y vista de cierres (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | YALO-API-POS | commit | Incluye abonos en moneda secundaria en el cierre activo (feat/naidelyn/pagos-multimoneda)
+- 2026-12-03 | YALO-API-DataReporteria | commit | Respeta moneda de factura y configuraci├│n de impresi├│n (feat/naidelyn/vendotemp)
