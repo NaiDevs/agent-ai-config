@@ -911,3 +911,5 @@
 - 2026-12-01 | YaloPOSBackoffice | commit | fix(liquidaciones): corrige fechas y presentaci├│n del detalle (feat/naidelyn/fixes-yalovendo)
 - 2026-12-02 | YALO-API-POS | commit | fix(cierre): descuenta devoluciones USD sin perder ventas (feat/naidelyn/pagos-multimoneda)
 - 2026-12-02 | YALO-FE-POS | commit | fix(cierre): reconcilia efectivo USD y apertura multimoneda (feat/naidelyn/ticket-cierres)
+- 2026-12-03 | YALO-API-POS | commit | fix(multimoneda): respeta activaci├│n por establecimiento (YACO-592) (feat/naidelyn/pagos-multimoneda)
+- 2026-12-03 | YALO-FE-POS | commit | fix(facturas): imprime pagos seg├║n moneda configurada (YACO-592) (fix/naidelyn/cierre-multimoneda-qa)
