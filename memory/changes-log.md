@@ -922,3 +922,4 @@
 - 2026-12-03 | YALO-FE-POS | commit | Corrige esperado de cierres y redondeo en pago dividido (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | YALO-FE-POS | commit | Evita usar totales por moneda inconsistentes en cierres anteriores (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | YALO-FE-POS | commit | Muestra montos originales de segunda moneda en detalle de cierre (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | YALO-FE-POS | commit | Corrige resumen USD de cierres usando el detalle declarado (fix/naidelyn/cierre-multimoneda-qa)
