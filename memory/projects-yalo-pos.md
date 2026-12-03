@@ -1,8 +1,10 @@
 ---
 name: projects-yalo-pos
 description: Contexto técnico y relación entre YALO-FE-POS y YALO-API-POS
-metadata:
+metadata: 
+  node_type: memory
   type: project
+  originSessionId: 5bb6e05b-fb5f-4c94-94ab-b3d7526eafb0
 ---
 
 # YALO POS: frontend y API
@@ -12,7 +14,7 @@ metadata:
 | `yalo fe pos` | `C:\Users\naide\OneDrive\Documentos\Proyectos\YALO\YALO-FE-POS` | Angular 15, Ionic 6, Capacitor 4, TypeScript |
 | `yalo api pos` | `C:\Users\naide\OneDrive\Documentos\Proyectos\YALO\YALO-API-POS` | ASP.NET Core .NET 8, EF Core, PostgreSQL |
 
-Workspace conjunto: `yalo pos app`. Estos repos son distintos de `YaloCobroApiNew` (`yalo pos api`) y `YALO-APP-CAP` (`yalo pos fe`), que ya tienen aliases propios.
+Workspace conjunto: `yalo pos app`.
 
 ## Frontend (`YALO-FE-POS`)
 
