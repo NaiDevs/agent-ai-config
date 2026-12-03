@@ -919,3 +919,4 @@
 - 2026-12-03 | YALO-FE-POS | commit | Corrige abonos multimoneda, documentos y vista de cierres (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | YALO-API-POS | commit | Incluye abonos en moneda secundaria en el cierre activo (feat/naidelyn/pagos-multimoneda)
 - 2026-12-03 | YALO-API-DataReporteria | commit | Respeta moneda de factura y configuraci├│n de impresi├│n (feat/naidelyn/vendotemp)
+- 2026-12-03 | YALO-FE-POS | commit | Corrige esperado de cierres y redondeo en pago dividido (fix/naidelyn/cierre-multimoneda-qa)
