@@ -951,3 +951,4 @@
 - 2026-12-04 | YALO-API-POS | commit | fix(configuraci├│n): apunta Reporter├¡a local al puerto 5070 (feat/naidelyn/pagos-multimoneda)
 - 2026-12-04 | YALO-API-DataReporteria | commit | tarea(local): cambia los puertos de Reporter├¡a (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): corrige s├¡mbolos de moneda en recibos (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): usa s├¡mbolo de cada pago en la plantilla (feat/naidelyn/cierres)
