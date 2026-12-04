@@ -929,3 +929,8 @@
 - 2026-12-03 | core.hooksPath=NUL | commit | Alinea abonos y diferencias de cierres multimoneda (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | core.hooksPath=NUL | commit | Corrige equivalentes y simbolos en pantallas multimoneda (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | core.hooksPath=NUL | commit | Muestra el cobro real en USD de facturas con credito (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | core.hooksPath=NUL | commit | Mostrar ventas cobradas en segunda moneda en cierre de caja (feat/naidelyn/pagos-multimoneda)
+- 2026-12-03 | core.hooksPath=NUL | commit | Agregar cobro neto en segunda moneda al control de ingresos (feat/naidelyn/cierres)
+- 2026-12-03 | core.hooksPath=NUL | commit | Incluir importe neto en segunda moneda en informe de pagos (feat/naidelyn/cierres)
+- 2026-12-03 | core.hooksPath=NUL | commit | Corregir desglose USD, redondeo y s├¡mbolo de tasa en POS (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | core.hooksPath=NUL | commit | Mostrar cobro en segunda moneda en control de ingresos (feat/naidelyn/cierres)
