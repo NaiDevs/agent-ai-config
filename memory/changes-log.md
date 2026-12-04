@@ -954,3 +954,8 @@
 - 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): usa s├¡mbolo de cada pago en la plantilla (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-API-DataReporteria | commit | Corrige moneda principal y pagos en facturas multimoneda (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | Corrige simbolo de cada pago en factura termica (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YaloPOSBackofficeAPI | commit | Agrega configuracion de moneda para entregar cambio (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-POS | commit | Expone moneda del cambio y conserva la tasa al entregarlo (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YaloPOSBackoffice | commit | Permite elegir moneda del cambio por codigo de moneda (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-FE-POS | commit | Aplica moneda del cambio y corrige simbolos en comprobantes (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YALO-API-DataReporteria | commit | Corrige divisas entregadas en facturas y abonos (feat/naidelyn/cierres)
