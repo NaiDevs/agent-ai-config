@@ -952,3 +952,5 @@
 - 2026-12-04 | YALO-API-DataReporteria | commit | tarea(local): cambia los puertos de Reporter├¡a (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): corrige s├¡mbolos de moneda en recibos (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): usa s├¡mbolo de cada pago en la plantilla (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-DataReporteria | commit | Corrige moneda principal y pagos en facturas multimoneda (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-FE-POS | commit | Corrige simbolo de cada pago en factura termica (fix/naidelyn/cierre-multimoneda-qa)
