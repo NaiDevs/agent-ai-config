@@ -934,3 +934,5 @@
 - 2026-12-03 | core.hooksPath=NUL | commit | Incluir importe neto en segunda moneda en informe de pagos (feat/naidelyn/cierres)
 - 2026-12-03 | core.hooksPath=NUL | commit | Corregir desglose USD, redondeo y s├¡mbolo de tasa en POS (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | core.hooksPath=NUL | commit | Mostrar cobro en segunda moneda en control de ingresos (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-FE-POS | commit | fix(facturas): agrega notas de credito al tipo del historial (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | yalo fe pos | commit | fix(facturas): agrega notas de credito al tipo del historial
