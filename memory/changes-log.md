@@ -927,3 +927,4 @@
 - 2026-12-03 | YALO-FE-POS | commit | Corrige moneda del m├⌐todo impreso y saldo visual de abonos (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-03 | core.hooksPath=NUL | commit | Usa totales guardados de moneda secundaria en cierres historicos (feat/naidelyn/pagos-multimoneda)
 - 2026-12-03 | core.hooksPath=NUL | commit | Alinea abonos y diferencias de cierres multimoneda (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-03 | core.hooksPath=NUL | commit | Corrige equivalentes y simbolos en pantallas multimoneda (fix/naidelyn/cierre-multimoneda-qa)
