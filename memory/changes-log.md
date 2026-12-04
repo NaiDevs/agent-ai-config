@@ -944,3 +944,5 @@
 - 2026-12-04 | yalo api pos | commit | fix(cierre-caja): agrega total de ventas en moneda secundaria
 - 2026-12-04 | yalo api pos | commit | fix(pagos): incluye forma interna de certificados en el POS
 - 2026-12-04 | yalo fe pos | commit | fix(pagos): informa ausencia de forma de pago de certificados
+- 2026-12-04 | YALO-API-POS | commit | fix(devoluciones): ejecuta la transacci├│n con reintentos (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YALO-FE-POS | commit | fix(devoluciones): muestra el c├│digo de error de emisi├│n (fix/naidelyn/cierre-multimoneda-qa)
