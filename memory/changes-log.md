@@ -948,3 +948,5 @@
 - 2026-12-04 | YALO-FE-POS | commit | fix(devoluciones): muestra el c├│digo de error de emisi├│n (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-04 | YALO-API-DataReporteria | commit | fix(facturas): corrige moneda y pagos en factura digital (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | fix(multimoneda): respeta moneda visible y redondeo del POS (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YALO-API-POS | commit | fix(configuraci├│n): apunta Reporter├¡a local al puerto 5070 (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YALO-API-DataReporteria | commit | tarea(local): cambia los puertos de Reporter├¡a (feat/naidelyn/cierres)
