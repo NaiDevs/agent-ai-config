@@ -936,3 +936,11 @@
 - 2026-12-03 | core.hooksPath=NUL | commit | Mostrar cobro en segunda moneda en control de ingresos (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | fix(facturas): agrega notas de credito al tipo del historial (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-04 | yalo fe pos | commit | fix(facturas): agrega notas de credito al tipo del historial
+- 2026-12-04 | YaloPOSBackofficeAPI | commit | fix(certificados): reactiva la forma de pago al habilitar canjes (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-POS | commit | fix(cierre-caja): agrega total de ventas en moneda secundaria (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YALO-API-POS | commit | fix(pagos): incluye forma interna de certificados en el POS (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YALO-FE-POS | commit | fix(pagos): informa ausencia de forma de pago de certificados (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | yalo bo api | commit | fix(certificados): reactiva la forma de pago al habilitar canjes
+- 2026-12-04 | yalo api pos | commit | fix(cierre-caja): agrega total de ventas en moneda secundaria
+- 2026-12-04 | yalo api pos | commit | fix(pagos): incluye forma interna de certificados en el POS
+- 2026-12-04 | yalo fe pos | commit | fix(pagos): informa ausencia de forma de pago de certificados
