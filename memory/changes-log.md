@@ -962,3 +962,8 @@
 - 2026-12-04 | YaloPOSBackofficeAPI | commit | Limita actualizacion inicial de moneda de cambio (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-API-DataReporteria | commit | Muestra moneda original en factura carta y liquidaciones (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | Respeta moneda de pagos y cambio en recibos termicos (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YaloPOSBackofficeAPI | commit | Corrige ingresos duplicados y ampl├¡a precisi├│n de tasa de cambio (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-POS | commit | Incluye abonos en efectivo en cierres y valida saldos parciales (feat/naidelyn/pagos-multimoneda)
+- 2026-12-04 | YALO-API-DataReporteria | commit | Conserva monedas hist├│ricas en facturas y corrige control de ingresos (feat/naidelyn/cierres)
+- 2026-12-04 | YaloPOSBackoffice | commit | Conserva formato al invertir monedas y muestra cambio entregado (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-FE-POS | commit | Alinea cambio, abonos e impresi├│n con moneda de cada pago (fix/naidelyn/cierre-multimoneda-qa)
