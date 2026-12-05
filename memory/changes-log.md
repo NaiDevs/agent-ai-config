@@ -8,6 +8,7 @@
 - 2026-12-03 | yalo api pos | commit | fix(facturas): corrige monto en historial y NCs de facturas en USD — YACO-592
 - 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
+- 2026-12-05 | bodega api | commit | fix(power-tranz): guarda bitácora y mejora mensajes en fallos de autenticación 3DS
 - 2026-12-03 | yalo fe pos | commit | fix(dividido): corrige filtrado de formas de pago y cambio multimoneda — YACO-592 #27
 - 2026-12-03 | yalo api pos | commit | fix(entidades): agrega FacEstablecimientomonedum y resuelve duplicados de merge impresoras/alertas
 - 2026-12-02 | yalo bo fe | commit | fix(devoluciones): clarifica texto del switch de tasa en ajustes
