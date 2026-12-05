@@ -959,3 +959,6 @@
 - 2026-12-04 | YaloPOSBackoffice | commit | Permite elegir moneda del cambio por codigo de moneda (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | Aplica moneda del cambio y corrige simbolos en comprobantes (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-04 | YALO-API-DataReporteria | commit | Corrige divisas entregadas en facturas y abonos (feat/naidelyn/cierres)
+- 2026-12-04 | YaloPOSBackofficeAPI | commit | Limita actualizacion inicial de moneda de cambio (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-API-DataReporteria | commit | Muestra moneda original en factura carta y liquidaciones (feat/naidelyn/cierres)
+- 2026-12-04 | YALO-FE-POS | commit | Respeta moneda de pagos y cambio en recibos termicos (fix/naidelyn/cierre-multimoneda-qa)
