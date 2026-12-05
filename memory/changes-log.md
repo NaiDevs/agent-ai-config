@@ -967,3 +967,5 @@
 - 2026-12-04 | YALO-API-DataReporteria | commit | Conserva monedas hist├│ricas en facturas y corrige control de ingresos (feat/naidelyn/cierres)
 - 2026-12-04 | YaloPOSBackoffice | commit | Conserva formato al invertir monedas y muestra cambio entregado (feat/naidelyn/cierres)
 - 2026-12-04 | YALO-FE-POS | commit | Alinea cambio, abonos e impresi├│n con moneda de cada pago (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YALO-FE-POS | commit | Redondea apertura secundaria al calcular diferencia del cierre (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-04 | YALO-FE-POS | commit | Conserva moneda hist├│rica en tarjeta y pagos de factura (fix/naidelyn/cierre-multimoneda-qa)
