@@ -12,6 +12,9 @@
 - 2026-12-05 | yalo fe pos | commit | fix(pagos): corrige conversión de moneda para orgs con USD como moneda principal
 - 2026-12-05 | yalo bo fe | commit | fix(multimoneda): corrige precisión de tasa inversa en ajustes de moneda
 - 2026-12-05 | yalo fe pos | commit | fix(multimoneda): corrige símbolos invertidos en recibos térmicos
+- 2026-12-05 | yalo fe pos | commit | fix(cierre-caja): corrige símbolos y valores en cierres multimoneda (#91, #95, #96)
+- 2026-12-05 | yalo api pos | commit | fix(cierre-caja): incluye pagos de abonos en total moneda secundaria (#97)
+- 2026-12-05 | yalo bo fe | commit | fix(informes): corrige columna Facturado (sec.) que mostraba monto en LPS (#88)
 - 2026-12-05 | bodega api | commit | fix(power-tranz): guarda bitácora y mejora mensajes en fallos de autenticación 3DS
 - 2026-12-03 | yalo fe pos | commit | fix(dividido): corrige filtrado de formas de pago y cambio multimoneda — YACO-592 #27
 - 2026-12-03 | yalo api pos | commit | fix(entidades): agrega FacEstablecimientomonedum y resuelve duplicados de merge impresoras/alertas
