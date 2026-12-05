@@ -9,6 +9,8 @@
 - 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
 - 2026-12-05 | yalo data reporteria | commit | fix(multimoneda): corrige símbolos invertidos en facturas y recibos PDF
+- 2026-12-05 | yalo fe pos | commit | fix(pagos): corrige conversión de moneda para orgs con USD como moneda principal
+- 2026-12-05 | yalo bo fe | commit | fix(multimoneda): corrige precisión de tasa inversa en ajustes de moneda
 - 2026-12-05 | yalo fe pos | commit | fix(multimoneda): corrige símbolos invertidos en recibos térmicos
 - 2026-12-05 | bodega api | commit | fix(power-tranz): guarda bitácora y mejora mensajes en fallos de autenticación 3DS
 - 2026-12-03 | yalo fe pos | commit | fix(dividido): corrige filtrado de formas de pago y cambio multimoneda — YACO-592 #27
