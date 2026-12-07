@@ -981,3 +981,4 @@
 - 2026-12-04 | YALO-FE-POS | commit | Conserva moneda hist├│rica en tarjeta y pagos de factura (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-07 | yalo bo api | commit | fix(ajustes-multimoneda): corrige bugs del code review en feature multimoneda
 - 2026-12-07 | yalo bo api | commit | chore(scripts): elimina scripts SQL ya aplicados en prod
+- 2026-12-07 | yalo bo api | commit | fix(multimoneda): corrige segundo code review en PR #149
