@@ -987,3 +987,4 @@
 - 2026-12-07 | yalo bo fe | commit | fix(ajustes): corrige doble escritura, tipo getTasaCambio, conversion y toast en multimoneda
 - 2026-12-07 | yalo bo api | commit | fix(ajustes): copia campos del Efectivo primario al crear Efectivo secundario
 
+- 2026-12-07 | yalo bo fe | commit | fix(multimoneda): corrige issues de code review — código muerto, tipos y toast
