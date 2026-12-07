@@ -8,6 +8,8 @@
 - 2026-12-03 | yalo api pos | commit | fix(facturas): corrige monto en historial y NCs de facturas en USD — YACO-592
 - 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
+- 2026-12-07 | yalo fe pos | commit | fix(cierre-caja): corrige símbolo y monto esperado en cierres multimoneda (#103, #108)
+- 2026-12-07 | yalo api pos | commit | fix(cierre-caja): corrige total USD y agrega CierreMonedas en Corte Z (#77, #107)
 - 2026-12-05 | yalo data reporteria | commit | fix(multimoneda): corrige símbolos invertidos en facturas y recibos PDF
 - 2026-12-05 | yalo fe pos | commit | fix(pagos): corrige conversión de moneda para orgs con USD como moneda principal
 - 2026-12-05 | yalo bo fe | commit | fix(multimoneda): corrige precisión de tasa inversa en ajustes de moneda
