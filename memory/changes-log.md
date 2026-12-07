@@ -985,4 +985,5 @@
 - 2026-12-07 | yalo bo api | commit | fix(multimoneda): corrige tercer code review en PR #149
 - 2026-12-07 | yalo bo fe | commit | fix(ajustes): corrige issues de code review en PR #27 — env, logs, auto-save, modo auto
 - 2026-12-07 | yalo bo fe | commit | fix(ajustes): corrige doble escritura, tipo getTasaCambio, conversion y toast en multimoneda
+- 2026-12-07 | yalo bo api | commit | fix(ajustes): copia campos del Efectivo primario al crear Efectivo secundario
 
