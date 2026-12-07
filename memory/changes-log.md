@@ -979,3 +979,5 @@
 - 2026-12-04 | YALO-FE-POS | commit | Alinea cambio, abonos e impresi├│n con moneda de cada pago (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-04 | YALO-FE-POS | commit | Redondea apertura secundaria al calcular diferencia del cierre (fix/naidelyn/cierre-multimoneda-qa)
 - 2026-12-04 | YALO-FE-POS | commit | Conserva moneda hist├│rica en tarjeta y pagos de factura (fix/naidelyn/cierre-multimoneda-qa)
+- 2026-12-07 | yalo bo api | commit | fix(ajustes-multimoneda): corrige bugs del code review en feature multimoneda
+- 2026-12-07 | yalo bo api | commit | chore(scripts): elimina scripts SQL ya aplicados en prod
