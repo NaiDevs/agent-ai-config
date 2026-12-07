@@ -982,3 +982,4 @@
 - 2026-12-07 | yalo bo api | commit | fix(ajustes-multimoneda): corrige bugs del code review en feature multimoneda
 - 2026-12-07 | yalo bo api | commit | chore(scripts): elimina scripts SQL ya aplicados en prod
 - 2026-12-07 | yalo bo api | commit | fix(multimoneda): corrige segundo code review en PR #149
+- 2026-12-07 | yalo bo api | commit | fix(multimoneda): corrige tercer code review en PR #149
