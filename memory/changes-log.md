@@ -988,3 +988,4 @@
 - 2026-12-07 | yalo bo api | commit | fix(ajustes): copia campos del Efectivo primario al crear Efectivo secundario
 
 - 2026-12-07 | yalo bo fe | commit | fix(multimoneda): corrige issues de code review — código muerto, tipos y toast
+- 2026-12-07 | YALO-API-POS | commit | fix(multimoneda): separa columnas pendientes de scripts ejecutados (feat/naidelyn/pagos-multimoneda)
