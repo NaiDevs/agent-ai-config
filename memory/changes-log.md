@@ -1008,3 +1008,5 @@
 - 2026-12-08 | YALO-API-Stripe | commit | Corrige cierre de pr├│rrogas y validaci├│n de facturas duplicadas (feat/naidelyn/suscripciones)
 - 2026-12-08 | YALO-API-Stripe | commit | YACO-706: avisar cancelaci├│n al programarla y evitar alertas duplicadas (feat/naidelyn/yaco-706-alerta-cancelacion)
 - 2026-12-08 | YALO-API-Stripe | commit | Asegurar correlativos, reintentos fiscales y webhooks repetidos (feat/naidelyn/f0b-f2-facturas-webhooks)
+- 2026-12-08 | YALO-API-Stripe | commit | N6 y H3: informar cancelaci├│n efectiva y programada (feat/naidelyn/n6-h3-estado-suscripcion)
+- 2026-12-08 | YaloPOSBackoffice | commit | N6 y H3: mostrar estado y fecha de cancelaci├│n en el panel (feat/naidelyn/n6-h3-estado-suscripcion)
