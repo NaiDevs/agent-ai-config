@@ -8,6 +8,7 @@
 - 2026-12-03 | yalo api pos | commit | fix(facturas): corrige monto en historial y NCs de facturas en USD — YACO-592
 - 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
+- 2026-12-08 | yalo trackeo | commit | fix(jira): corrige revert de estado al mover tareas a revisión o listo
 - 2026-12-08 | yalo stripe | commit | fix(webhook): corrige 3 blockers del PR #34 para despliegue seguro
 - 2026-12-08 | yalo stripe | commit | fix(pagos): corrige idempotency keys en invoiceService.Pay
 - 2026-12-08 | yalo stripe | commit | fix(cobros): corrige 4 bugs del PR #34 — prorroga, pendientes y monto
