@@ -998,3 +998,5 @@
 - 2026-12-07 | YALO-FE-POS | commit | fix(cierre-multimoneda): corrige total sistema USD y símbolo tasa de cambio en carta
 - 2026-12-07 | YALO-API-POS | commit | fix(multimoneda): corrige cierres y usa secretos en reporter├¡a (feat/naidelyn/pagos-multimoneda)
 - 2026-12-07 | YALO-API-POS | commit | tarea(configuracion): elimina endpoint local de reporter├¡a (feat/naidelyn/pagos-multimoneda)
+
+- 2026-12-08 | yalo stripe | commit | refactor(facturas): extrae reintento compartido y aplica nits PR #34
