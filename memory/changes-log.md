@@ -1006,3 +1006,4 @@
 
 - 2026-12-08 | yalo stripe | commit | refactor(facturas): extrae reintento compartido y aplica nits PR #34
 - 2026-12-08 | YALO-API-Stripe | commit | Corrige cierre de pr├│rrogas y validaci├│n de facturas duplicadas (feat/naidelyn/suscripciones)
+- 2026-12-08 | YALO-API-Stripe | commit | YACO-706: avisar cancelaci├│n al programarla y evitar alertas duplicadas (feat/naidelyn/yaco-706-alerta-cancelacion)
