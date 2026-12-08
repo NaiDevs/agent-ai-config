@@ -8,6 +8,7 @@
 - 2026-12-03 | yalo api pos | commit | fix(facturas): corrige monto en historial y NCs de facturas en USD — YACO-592
 - 2026-12-03 | yalo bo api | commit | fix(contabilidad): corrige TotalFactura en informe BO para facturas en USD — YACO-592
 - 2026-12-03 | yalo fe pos | commit | fix(multimoneda): corrige pagos parciales y NCs en USD — YACO-592 #8 #32
+- 2026-12-08 | yalo stripe | commit | fix(webhook): corrige 3 blockers del PR #34 para despliegue seguro
 - 2026-12-07 | yalo data reporteria | pr | Agrega soporte multimoneda y descuentos por línea en facturas y reportes
 - 2026-12-07 | yalo fe pos | commit | fix(print): corrige símbolo moneda en tasa de cambio de factura carta
 - 2026-12-07 | yalo bo api | commit | fix(documentos): corrige símbolo moneda en templates de tasa de cambio
