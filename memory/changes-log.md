@@ -97,6 +97,7 @@
 - 2026-11-05 | labodega ecommerce | commit | fix(carrito): impide incrementar cantidad de items de reward
 - 2026-11-05 | labodega ecommerce | commit | fix(carrito): corrige descuentos de promoción y lógica de items gratis
 - 2026-11-05 | labodega ecommerce | commit | fix(carrito): agrega props de descuento al badge en breakpoint desktop
+- 2026-12-08 | yalo stripe | commit | feat(cobros): agrega conciliación de suscripciones e idempotencia en facturas ES
 - 2026-11-05 | yalo-api-externalservice | commit | fix(pedidos): aplica descuento de producto (PagDescuentos) en BuildCartAsync
 - 2026-11-03 | yalo agendo | commit | feat(agenda): conecta módulo al API Core — reemplaza mock por datos reales
 - 2026-11-03 | yalo agendo api | commit | fix(agenda): corrige DateTime incompatible con timestamp without time zone en AgendaRepository
