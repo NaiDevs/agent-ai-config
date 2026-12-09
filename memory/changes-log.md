@@ -1012,3 +1012,4 @@
 - 2026-12-08 | YaloPOSBackoffice | commit | N6 y H3: mostrar estado y fecha de cancelaci├│n en el panel (feat/naidelyn/n6-h3-estado-suscripcion)
 - 2026-12-08 | YALO-API-Stripe | commit | YACO-706: avisar cancelaci├│n al programarla y evitar alertas duplicadas (feat/naidelyn/suscripciones-checkpoint-cinco-tareas)
 - 2026-12-09 | yalo trackeo | commit | fix(mcp): corrige columna inexistente account_id en listar_tickets
+- 2026-12-09 | YALO_API_Administrator | commit | fix(crm): descuenta deals finalizados al asignar leads (feat/naidelyn/contingencias-yalovendo)
