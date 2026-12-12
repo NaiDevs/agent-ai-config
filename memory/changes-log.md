@@ -101,4 +101,5 @@
 - 2026-12-09 | YALO_API_Administrator | commit | fix(crm): descuenta deals finalizados al asignar leads (feat/naidelyn/contingencias-yalovendo)
 - 2026-12-12 | yalo stripe | commit | feat(webhooks): agrega disputas Stripe, aviso de próximo cobro y cancelación programada
 - 2026-12-12 | yalo-trackeo | commit | fix(mcp,triage,sidebar): corrige crear_subtarea, archivado duplicado y tableros vacios
+- 2026-12-12 | yalo-trackeo | pr | Corrige 3 bugs: tableros vacios, archivado duplicado en bandeja y crear_subtarea en MCP
 
