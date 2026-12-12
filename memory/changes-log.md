@@ -103,3 +103,4 @@
 - 2026-12-12 | yalo-trackeo | commit | fix(mcp,triage,sidebar): corrige crear_subtarea, archivado duplicado y tableros vacios
 - 2026-12-12 | yalo-trackeo | pr | Corrige 3 bugs: tableros vacios, archivado duplicado en bandeja y crear_subtarea en MCP
 - 2026-12-12 | yalo-api-suscripciones | commit | feat(suscripciones): creación local sin Stripe y seguridad por API key
+- 2026-12-12 | yalo-api-suscripciones | commit | tarea(controllers): traduce paths y tags/operationIds de controllers a espanol
