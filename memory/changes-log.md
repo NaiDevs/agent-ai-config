@@ -1,4 +1,4 @@
-# ENGRAM Memory - Changes Log
+﻿# ENGRAM Memory - Changes Log
 
 - 2026-11-26 | YALO-API-POS | commit | feat(multimoneda): expone configuraci├│n y moneda de pagos (feat/naidelyn/pagos-multimoneda)
 - 2026-11-26 | YaloPOSBackoffice | commit | feat(multimoneda): configura moneda de cierres y facturas (feat/naidelyn/cierres)
@@ -100,3 +100,5 @@
 - 2026-12-09 | yalo trackeo | commit | fix(mcp): corrige columna inexistente account_id en listar_tickets
 - 2026-12-09 | YALO_API_Administrator | commit | fix(crm): descuenta deals finalizados al asignar leads (feat/naidelyn/contingencias-yalovendo)
 - 2026-12-12 | yalo stripe | commit | feat(webhooks): agrega disputas Stripe, aviso de próximo cobro y cancelación programada
+- 2026-12-12 | yalo-trackeo | commit | fix(mcp,triage,sidebar): corrige crear_subtarea, archivado duplicado y tableros vacios
+
