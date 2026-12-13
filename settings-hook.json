@@ -16,7 +16,7 @@
             "type": "command",
             "if": "Bash(git commit *)",
             "shell": "powershell",
-            "command": "$b = git branch --show-current; if ($b -match '^(feat|fix)/') { git push }",
+            "command": "if (git rev-parse --is-inside-work-tree 2>$null) { $b = git branch --show-current; if ($b -match '^(feat|fix)/') { git push } }",
             "timeout": 30,
             "statusMessage": "Auto-push en rama feat/fix..."
           }
@@ -37,7 +37,7 @@
             "type": "command",
             "if": "PowerShell(git commit *)",
             "shell": "powershell",
-            "command": "$b = git branch --show-current; if ($b -match '^(feat|fix)/') { git push }",
+            "command": "if (git rev-parse --is-inside-work-tree 2>$null) { $b = git branch --show-current; if ($b -match '^(feat|fix)/') { git push } }",
             "timeout": 30,
             "statusMessage": "Auto-push en rama feat/fix..."
           }

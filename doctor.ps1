@@ -351,6 +351,20 @@ if ($azTenant) {
 
 Write-Host ""
 
+# ─── Registry de proyectos ───────────────────────────────────────────────────
+Write-Host "[ Registry de proyectos ]" -ForegroundColor Blue
+
+. "$ScriptDir\registry-check.ps1"
+foreach ($h in (Test-ProjectsRegistry -RegistryPath "$ScriptDir\projects-registry.md")) {
+    switch ($h.Nivel) {
+        'ok'   { ok   $h.Mensaje }
+        'warn' { warn $h.Mensaje }
+        'err'  { err  $h.Mensaje }
+    }
+}
+
+Write-Host ""
+
 # ─── Resumen ──────────────────────────────────────────────────────────────────
 $total = $ok + $warn + $err
 Write-Host "─────────────────────────────────────────────" -ForegroundColor DarkGray

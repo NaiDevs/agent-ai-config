@@ -21,7 +21,7 @@
 | yalo signalr     | YALO-API-SignalR           | C#/.NET    | API tiempo real         |
 | yalo stripe      | YALO-API-Stripe            | C#/.NET    | API pagos Stripe        |
 | yalo whastapp    | YALO-API-WS                | C#/.NET    | API WebSockets          |
-| yalo pos fe      | YALO-APP-CAP               | Node/TS    | App CAP                 |
+| yalo pos fe      | Yalo POS FE                | Angular 15/Ionic | App POS (remoto YALO-APP-CAP) |
 | yalo fe pos      | YALO-FE-POS                | Angular 15/Ionic | App POS         |
 | yalo dashboard   | YALO-Dashboard-API         | C#/.NET    | Dashboard API           |
 | yalo external    | YALO-ExternalService       | C#/.NET    | Servicio externo        |
@@ -34,6 +34,27 @@
 | yalo trackeo     | yalo-trackeo               | Node/TS    | App trackeo interno     |
 | yalo trackeo desktop | ..\yalo-trackeo-desktop    | Tauri/TS   | Tracker de tiempo desktop |
 | yalo auth lambda | fx-auth-login              | Node/TS    | Lambda login JWT        |
+| yalo integraciones | YALO-API-Integraciones   | Node/Express | API integraciones (Shopify, colas) |
+| yalo shopify     | YALO_API-Shopify           | Node/Express | Integración Shopify (legacy) |
+| yalo sendgrid    | YALO-API-Sendgrid          | C#/.NET    | API envío de correos    |
+| yalo soporte     | YALO-API-Soporte           | C#/.NET 10 | API soporte POS (SAC↔Jira) |
+| yalo suscripciones | YALO-API-Suscripciones   | C#/.NET    | API suscripciones       |
+| yalo stripe webhooks | YALO-API-Webhooks-Stripe | C#/.NET  | Webhooks de Stripe      |
+| yalo reporteria gh | YALO-DataReporteria      | C#/.NET    | API reportería (repo GitHub) |
+| yalo signalr gh  | YALO-Signalr               | C#/.NET    | API tiempo real (repo GitHub) |
+| yalo pos electron | YALO_APP_POS_ELECTRON     | Electron/Node | POS desktop Electron |
+| yalo devtools    | devtools                   | Angular 20/Ionic | API Tester interno |
+| yalo sync info   | fx-sync-info               | Node/Lambda | Sync catálogos externos → YaloCobro |
+| yalo trackeo images | fx-yalo-trackeo-images  | Node/Lambda | Imágenes de trackeo (presigned URL) |
+| yalo encripto    | yalo-encripto              | Next.js 15 | Portal de documentos sensibles |
+| yalo entrego     | yalo-entrego               | Angular 20/Ionic | App móvil Entrego |
+| yalo vendo app   | yalo-vendo                 | Angular 20/Ionic | App móvil Vendo |
+| yalo mfe catalogo | yalo-mfe-catalogo-inventario | Angular 21 | MFE catálogo e inventario |
+| yalo mfe clientes | yalo-mfe-clientes-colaboradores | Angular 21 | MFE clientes y colaboradores |
+| yalo mfe contracts | yalo-mfe-contracts       | TS (lib)   | Contratos shell ↔ MFEs  |
+| yalo plugins     | YALO-PLUGINS               | —          | Marketplace interno de plugins |
+| yalo skills      | YALO-SKILLS                | —          | Skills internas Yalo    |
+| yalo cima        | grupocima-preview          | React/Vite | Landing Grupo Cima (Lovable) |
 
 ## LA BODEGA | C:\Users\naide\OneDrive\Documentos\Proyectos\LA BODEGA
 
@@ -49,6 +70,7 @@
 | bodega cobro ruleta | yalocobro-ruleta       | Node/TS      | Pagos ruleta       |
 | bodega visual       | labodega-visual-search | TS           | Búsqueda visual    |
 | bodega geo          | hn-geo                 | —            | Geodatos HN        |
+| bodega ecommerce2   | ..\LaBodegaEcommerce2  | Next.js 16   | E-commerce web v2  |
 
 ## CORINSA | C:\Users\naide\OneDrive\Documentos\Proyectos
 
@@ -94,9 +116,12 @@
 | nai shadow         | ShadowBrowser            | Node/TS    | Shadow browser       |
 | nai teams          | agent-teams-lite         | —          | Agentes teams        |
 | nai gga            | gga                      | —          | GGA                  |
-| nai citas          | nai-citas                | Tauri/React| App de citas offline |
 | nai agendivo       | agendivo                 | Tauri/React| App agendamiento desktop (offline + Supabase) |
 | nai admin          | nai-admin                | Flutter    | Admin panel Nai |
+| nai config         | agent-ai-config          | PS/Node/Flutter | Config de agentes + nai-cli/bridge/mobile |
+| nai micro apps     | micro-apps               | Flutter/Supabase | Microapps (App Rentas) |
+| nai micro legal    | micro-apps-legal         | HTML       | Páginas legales Play Store |
+| nai bipbip         | ..\bipbip-landing        | Next.js 16 | Landing bipbip.hn |
 
 ## Jira Projects
 <!-- cithn.atlassian.net | cloudId: 70102692-578c-4758-a88b-ffb5a3c535cb -->
@@ -122,8 +147,8 @@
 | yalo pos app        | yalo fe pos, yalo api pos                              | App POS + API                   |
 | yalo pedidos        | yalo monitor, yalo monitor api                         | Monitor de pedidos full stack  |
 | yalo full           | yalo bo, yalo bo api, yalo signalr                     | POS con tiempo real            |
-| bodega shop         | bodega ecom, bodega bo api                             | E-commerce web + API           |
-| bodega full         | bodega ecom, bodega ecom mb, bodega bo api, bodega svc | E-commerce completo            |
-| cpa full            | cpa fe, cpa api, cpa reports api                       | CPA completo                   |
+| bodega shop         | bodega ecommerce, bodega bo api                        | E-commerce web + API           |
+| bodega full         | bodega ecommerce, bodega app, bodega bo api, bodega services | E-commerce completo      |
+| cpa full            | cpa fe, cpa api, cpa reporteria                        | CPA completo                   |
 | doctor full         | doctor fe, doctor api                                  | Sistema médico completo        |
 | ult full            | ult fe, ult api                                        | Ultimate Labs full stack        |
