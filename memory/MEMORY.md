@@ -1,6 +1,6 @@
 # Memory Index
 
-- [Token economy + modelos](feedback-token-economy.md) — Haiku para git ops, Sonnet default, Opus solo con consulta previa
+- [Token economy + modelos](feedback-token-economy.md) — git ops directo sin subagentes, Sonnet default, Opus solo con consulta, no leer archivos grandes completos, una sesión por tarea
 - [Perfil de usuario](user-profile.md) — Naidelyn, dev full-stack, 6 clientes, 58 repos
 - [Log de cambios](changes-log.md) — historial de commits y PRs por proyecto (auto-actualizado por /commit y /pr)
 - [Jira cithn.atlassian.net](reference-jira.md) — cloudId + mapping alias→key para YAL, YV, YALOAG, LBO, CBI, CC, UL, ED, CIT
