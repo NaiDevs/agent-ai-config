@@ -25,7 +25,8 @@ Usar `mem_save` PROACTIVAMENTE. No esperar que el usuario lo pida.
 
 ## Reglas técnicas siempre activas
 
-- **Nunca Opus** sin consultar. Default: Sonnet. Haiku para git ops simples.
+- **Nunca Opus** sin consultar. Default: Sonnet.
+- **Tokens**: git ops y checks read-only directo en una sola llamada, nunca en subagentes (cada uno arranca con ~55k). Archivos grandes: Grep y leer solo el tramo. Una sesión por tarea.
 - **No comentar** qué hace el código — solo el POR QUÉ si no es obvio.
 - **No agregar features extra** — exactamente lo que se pide.
 - Todo código, commits, PRs y documentación: **en español**.

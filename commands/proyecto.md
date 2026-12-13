@@ -6,10 +6,10 @@ description: Navega entre proyectos y workspaces por alias, sincroniza con remot
 
 Lee el `projects-registry.md` de la herramienta activa para resolver aliases de proyectos y workspaces: `~/.claude/projects-registry.md` en Claude Code o `~/.codex/projects-registry.md` en Codex. Gestiona navegación, sincronización y grafos locales de los repositorios.
 
-## Modelo a usar
+## Consumo de tokens
 
-- **Haiku**: todas las operaciones git (fetch, status, log) — en subagentes
-- **Sonnet**: ensamblado de respuestas, análisis de código
+- Las operaciones git (status, log, fetch, pull) se corren **directo, en una sola llamada**. Nunca en subagentes: cada subagente arranca con ~55k tokens de contexto base, y un `git status` directo cuesta menos de 1k.
+- Para resolver un alias, buscar su fila en el registry con Grep; no leer el archivo completo.
 - **Opus**: nunca sin consultar al usuario primero
 
 ## Uso
@@ -48,23 +48,22 @@ Extraer el alias comparando contra el registry y elegir la coincidencia completa
 
 ### Al invocar `/proyecto [alias]`
 
-1. Leer `~/.claude/projects-registry.md` (case-insensitive)
+1. Buscar la fila del alias en `~/.claude/projects-registry.md` con Grep (case-insensitive) y el encabezado `## CLIENTE | base_path` de su sección
 2. Construir el path completo: `<base_path_del_cliente>\<carpeta>`
-3. Ejecutar `cd "<path>"`
-4. Lanzar un **subagente Haiku** que recibe solo el path y devuelve:
-   - Branch actual
-   - `git status --short`
+3. En **una sola llamada** Bash: `cd "<path>"` y luego
+   - `git branch --show-current`
+   - `git status --short | head -15`
    - `git log --oneline -5 --format="%h %ad %an: %s" --date=short`
-   - Commits remotos pendientes: `git log HEAD..@{u} --oneline 2>/dev/null`
-5. Mostrar resumen: alias, path, stack, proyectos relacionados + output del subagente
-6. Si hay commits remotos: preguntar "¿Hacemos git pull?"
+   - `git log HEAD..@{u} --oneline 2>/dev/null` (commits remotos pendientes)
+4. Mostrar resumen: alias, path, stack + esa salida
+5. Si hay commits remotos: preguntar "¿Hacemos git pull?"
 
 ### Al invocar `/proyecto ws [workspace]`
 
 1. Leer sección Workspaces de `~/.claude/projects-registry.md`
 2. Resolver cada alias a su path completo
-3. Lanzar un **subagente Haiku por repo** en paralelo. Cada uno devuelve:
-   - Branch + último commit + cuántos commits detrás del remoto
+3. En **una sola llamada** Bash, recorrer los repos con un loop que imprima por cada uno:
+   - Branch + último commit + `git rev-list --count HEAD..@{u}` (commits detrás del remoto)
 4. Mostrar tabla de status unificado:
 
 ```
@@ -83,8 +82,8 @@ Extraer el alias comparando contra el registry y elegir la coincidencia completa
 ### Con workspace activo
 
 Cuando el usuario pregunta "¿qué cambió hoy?" o "¿hay algo sin mergear?":
-- Lanzar subagentes Haiku paralelos, uno por repo del workspace
-- Devolver solo lo relevante — no cargar diffs en contexto principal
+- Una sola llamada Bash con un loop sobre los repos del workspace (`git log --since=midnight`, `git status --short`, `git log @{u}..HEAD`)
+- Devolver solo lo relevante: no cargar diffs
 
 ### Al mencionar un alias sin invocar el skill
 
@@ -112,11 +111,11 @@ Filtrar por cliente si se especifica (ej. `/proyecto list yalo`, `/proyecto list
 
 ### `/proyecto sync [alias]`
 
-`git pull` directo sin preguntar, usando un subagente Haiku.
+`git pull` directo sin preguntar.
 
 ### `/proyecto github [alias]`
 
-- Subagente Haiku hace `git fetch` + `git log HEAD..origin/<branch> --oneline`
+- `git fetch` + `git log HEAD..origin/<branch> --oneline` directo
 - Mostrar commits remotos pendientes y rama actual vs remota
 
 ### `/proyecto grafo [alias]`

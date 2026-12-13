@@ -4,7 +4,7 @@ description: Sweeps multi-repo en paralelo — qué cambió hoy, qué hizo [auto
 
 # scan
 
-Hace sweeps multi-repo eficientes usando subagentes Haiku en paralelo. Sirve para consultas del tipo "qué cambió hoy", "qué hizo [autor]" o "cuáles repos tienen cambios pendientes" — sin cargar cada repo en el contexto principal.
+Hace sweeps multi-repo con un script que recorre todo el registry en un solo proceso. Sirve para consultas del tipo "qué cambió hoy", "qué hizo [autor]" o "cuáles repos tienen cambios pendientes" — sin cargar cada repo en el contexto principal.
 
 ## Uso
 
@@ -19,56 +19,22 @@ Hace sweeps multi-repo eficientes usando subagentes Haiku en paralelo. Sirve par
 
 ## Instrucciones de comportamiento
 
-### Modelo a usar
-**Siempre Haiku** para los subagentes de git. El agente principal (Sonnet) solo ensambla el reporte final.
+Correr **un solo comando** y mostrar su salida tal cual. No lanzar subagentes ni correr git repo por repo: el script ya recorre todo el registry y filtra.
 
-### Paths base (leer de `~/.claude/projects-registry.md`)
-```
-YALO:          C:\Users\naide\OneDrive\Documentos\Proyectos\YALO\
-LA BODEGA:     C:\Users\naide\OneDrive\Documentos\Proyectos\LA BODEGA\
-CORINSA BI:    C:\Users\naide\OneDrive\Documentos\Proyectos\CORINSA BI\
-CORINSA CPA:   C:\Users\naide\OneDrive\Documentos\Proyectos\CORINSA CPA\
-ULTIMATE LABS: C:\Users\naide\OneDrive\Documentos\Proyectos\ULTIMATE LABS\
-EMSULA DOCTOR: C:\Users\naide\OneDrive\Documentos\Proyectos\EMSULA DOCTOR\
-NAI:           C:\Users\naide\OneDrive\Documentos\Proyectos\Nai\
+```powershell
+& "C:\Users\naide\OneDrive\Documentos\Proyectos\Nai\agent-ai-config\scan.ps1" <modo> ["valor"]
 ```
 
-### `/scan hoy` y `/scan semana`
+| Pedido | Comando |
+|---|---|
+| `/scan hoy` | `scan.ps1 hoy` |
+| `/scan semana` | `scan.ps1 semana` |
+| `/scan [autor]` | `scan.ps1 autor "nombre"` (últimos 30 días, case-insensitive) |
+| `/scan [alias]` | `scan.ps1 alias "yalo bo api"` (hace fetch) |
+| `/scan pendientes` | `scan.ps1 pendientes` |
+| `/scan atras` | `scan.ps1 atras` (hace fetch en paralelo) |
 
-1. Spawnear un subagente Haiku **por cliente** (7 agentes en paralelo)
-2. Cada subagente recibe: lista de carpetas del cliente + filtro de fecha
-3. Comando por repo: `git log --since="today" --oneline --format="%h %ad %an: %s" --date=short`
-4. El subagente devuelve solo los repos que tuvieron actividad con sus commits
-5. El agente principal ensambla el reporte agrupado por cliente
-
-### `/scan [autor]`
-
-1. Normalizar el nombre (case-insensitive, puede ser nombre parcial)
-2. Un subagente Haiku por cliente, cada uno corre:
-   `git log --author="[autor]" --since="30 days ago" --oneline --format="%h %ad %s" --date=short`
-   en todos los repos del cliente
-3. Ensamblar agrupado por proyecto, ordenado por fecha
-
-### `/scan [alias]`
-
-Resolver el alias desde `~/.claude/projects-registry.md`, luego correr en ese repo:
-```
-git fetch --quiet
-git log --oneline -10 --format="%h %ad %an: %s" --date=short
-git log HEAD..@{u} --oneline 2>/dev/null (commits remotos pendientes)
-```
-Usar un solo subagente Haiku para esto.
-
-### `/scan pendientes`
-
-Un subagente Haiku por cliente. Por cada repo: `git status --short` + `git log @{u}..HEAD --oneline 2>/dev/null`.
-Solo reportar repos que tienen algo.
-
-### `/scan atras`
-
-Primero hacer `git fetch --all --quiet` en todos los repos (en paralelo, un Haiku por cliente).
-Luego verificar: `git log HEAD..@{u} --oneline 2>/dev/null`.
-Solo reportar repos que están detrás del remoto.
+Si el usuario pide un resumen, resumir a partir de esa salida; no volver a consultar los repos.
 
 ### Formato del reporte
 

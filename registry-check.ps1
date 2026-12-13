@@ -18,6 +18,24 @@ function Get-RegistryRows([string[]]$Lines, [int]$Start) {
     return , $rows.ToArray()
 }
 
+function Get-RegistryProjects([string[]]$Lines) {
+    $lista = New-Object System.Collections.Generic.List[object]
+    for ($i = 0; $i -lt $Lines.Count; $i++) {
+        if ($Lines[$i] -notmatch '^##\s+(.+?)\s*\|\s*(.+?)\s*$') { continue }
+        $cliente = $Matches[1]; $base = $Matches[2]
+        foreach ($r in (Get-RegistryRows $Lines $i)) {
+            if ($r.Count -lt 2 -or -not $r[0]) { continue }
+            $lista.Add([pscustomobject]@{
+                Cliente = $cliente
+                Base    = $base
+                Alias   = $r[0].ToLowerInvariant()
+                Ruta    = [System.IO.Path]::GetFullPath((Join-Path $base ($r[1] -replace '/', '\')))
+            })
+        }
+    }
+    return , $lista.ToArray()
+}
+
 function ConvertTo-RemoteKey([string]$Url) {
     if (-not $Url) { return $null }
     return $Url.Trim().ToLowerInvariant().TrimEnd('/') -replace '\.git$', ''
@@ -42,15 +60,9 @@ function Test-ProjectsRegistry {
     # ── Proyectos: secciones "## CLIENTE | base_path" ──
     $proyectos = @{}
     $bases = New-Object System.Collections.Generic.List[string]
-    for ($i = 0; $i -lt $lines.Count; $i++) {
-        if ($lines[$i] -notmatch '^##\s+(.+?)\s*\|\s*(.+?)\s*$') { continue }
-        $base = $Matches[2]
-        if (-not $bases.Contains($base)) { $bases.Add($base) }
-        foreach ($r in (Get-RegistryRows $lines $i)) {
-            if ($r.Count -lt 2 -or -not $r[0]) { continue }
-            $full = [System.IO.Path]::GetFullPath((Join-Path $base ($r[1] -replace '/', '\')))
-            $proyectos[$r[0].ToLowerInvariant()] = $full
-        }
+    foreach ($p in (Get-RegistryProjects $lines)) {
+        if (-not $bases.Contains($p.Base)) { $bases.Add($p.Base) }
+        $proyectos[$p.Alias] = $p.Ruta
     }
 
     $rotos = @($proyectos.GetEnumerator() | Where-Object { -not (Test-Path $_.Value) } | Sort-Object Name)

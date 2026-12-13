@@ -1004,6 +1004,8 @@ if ($installClaude) {
     $commitScript = Join-Path $hooksDir "on-git-commit.ps1"
     New-Item -ItemType Directory -Force $hooksDir | Out-Null
     Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "on-git-commit.ps1") $commitScript -Force
+    $readGuardScript = Join-Path $hooksDir "guard-large-read.mjs"
+    Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "guard-large-read.mjs") $readGuardScript -Force
 
     # Construir hooks object
     $syncCmd     = "& '$autoUpdateScript' -Silent"
@@ -1053,7 +1055,7 @@ if ($installClaude) {
                     type          = "command"
                     if            = "Bash(git commit *)"
                     shell         = "powershell"
-                    command       = "`$b = git branch --show-current; if (`$b -match '^(feat|fix)/') { git push }"
+                    command       = "if (git rev-parse --is-inside-work-tree 2>`$null) { `$b = git branch --show-current; if (`$b -match '^(feat|fix)/') { git push } }"
                     timeout       = 30
                     statusMessage = "Auto-push en rama feat/fix..."
                 }
@@ -1074,7 +1076,7 @@ if ($installClaude) {
                     type          = "command"
                     if            = "PowerShell(git commit *)"
                     shell         = "powershell"
-                    command       = "`$b = git branch --show-current; if (`$b -match '^(feat|fix)/') { git push }"
+                    command       = "if (git rev-parse --is-inside-work-tree 2>`$null) { `$b = git branch --show-current; if (`$b -match '^(feat|fix)/') { git push } }"
                     timeout       = 30
                     statusMessage = "Auto-push en rama feat/fix..."
                 }
@@ -1082,7 +1084,21 @@ if ($installClaude) {
         }
     )
 
+    $preToolUseHooks = @(
+        [PSCustomObject]@{
+            matcher = "Read"
+            hooks   = @(
+                [PSCustomObject]@{
+                    type    = "command"
+                    command = "node `"$($readGuardScript -replace '\\', '/')`""
+                    timeout = 10
+                }
+            )
+        }
+    )
+
     $hooksObj = [PSCustomObject]@{
+        PreToolUse   = $preToolUseHooks
         PostToolUse  = $postToolUseHooks
         SessionStart = @($sessionStartHook)
         Stop         = @($stopHook)
