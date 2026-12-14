@@ -32,7 +32,7 @@ Ata la sesión a una tarea de Yalo Trackeo: al abrir arranca el timer y trae el 
    - Lo esencial de la descripción (máx 5 líneas, no pegarla entera)
    - Lo que Engram ya sabe de la tarea (decisiones, archivos, pendientes)
    - Repo probable si la tarea o la memoria lo nombran (alias del registry)
-6. Guardar la hora de inicio y el ID en `~/.claude/tarea-activa.json` (`{"id","mcp","inicio","repo"}`) para el cierre.
+6. Escribir `~/.claude/tarea-activa.json` con `{"id","mcp","inicio","repo"}`: `inicio` en ISO UTC (`2026-12-13T18:30:00Z`) y `repo` como **ruta absoluta de la raíz del repo** (la de `git rev-parse --show-toplevel` en la carpeta actual, o la del registry si la tarea nombra otro repo). La status line lo lee para mostrar `⏱ ID tiempo`; compara `repo` con la carpeta de cada ventana y atenúa la tarea en las ventanas de otros repos. El archivo es uno solo porque el timer de Trackeo también lo es: abrir otra tarea lo reemplaza.
 
 ### Cerrar — `/tarea fin`
 1. Leer `~/.claude/tarea-activa.json`. Si no existe, usar `timer_status` para saber qué tarea tiene el timer.
