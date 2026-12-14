@@ -131,11 +131,13 @@ if ($Tool -eq "auto") {
     Write-Host ""
 }
 
-# P2 — Carpeta de proyectos
-Write-Host "  2. ¿Dónde está tu carpeta raíz de proyectos?"
-$ans = (Read-Host "     [$ProjectsRoot]").Trim()
-if ($ans) { $ProjectsRoot = $ans }
-Write-Host ""
+# P2 — Carpeta de proyectos (se pregunta solo si no vino por parámetro, para poder correr sin prompts)
+if (-not $PSBoundParameters.ContainsKey('ProjectsRoot')) {
+    Write-Host "  2. ¿Dónde está tu carpeta raíz de proyectos?"
+    $ans = (Read-Host "     [$ProjectsRoot]").Trim()
+    if ($ans) { $ProjectsRoot = $ans }
+    Write-Host ""
+}
 
 # P3 — Project registry
 if (-not $SkipRegistryOverwrite) {
@@ -502,10 +504,11 @@ if ($installClaude) {
     if ($cfg.permissions.allow -notcontains $writePermission) {
         $cfg.permissions.allow += $writePermission
     }
-    # Plugins — siempre asegurarse de que estén habilitados
+    # Plugins — se agregan solo si faltan (un false puesto a mano se respeta).
+    # superpowers y postman quedan fuera: inyectan instrucciones largas en cada sesión
+    # aunque no se usen; se activan por proyecto en .claude/settings.json.
     $pluginsToEnable = @(
         "frontend-design@claude-plugins-official",
-        "superpowers@claude-plugins-official",
         "code-review@claude-plugins-official",
         "context7@claude-plugins-official",
         "skill-creator@claude-plugins-official",
@@ -525,8 +528,20 @@ if ($installClaude) {
             }
         }
     }
+    if (-not $cfg.PSObject.Properties['model']) {
+        $cfg | Add-Member -NotePropertyName model -NotePropertyValue "sonnet"
+    }
+    $statusScript = Join-Path (Join-Path $ClaudeHome "hooks") "statusline.mjs"
+    New-Item -ItemType Directory -Force (Split-Path $statusScript) | Out-Null
+    Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "statusline.mjs") $statusScript -Force
+    if (-not $cfg.PSObject.Properties['statusLine']) {
+        $cfg | Add-Member -NotePropertyName statusLine -NotePropertyValue ([PSCustomObject]@{
+            type    = "command"
+            command = "node `"$($statusScript -replace '\\','/')`""
+        })
+    }
     $cfg | ConvertTo-Json -Depth 10 | Set-Content $SettingsPath -Encoding utf8
-    Write-Host "  OK → plugins habilitados en settings.json" -ForegroundColor Green
+    Write-Host "  OK → plugins, modelo por defecto y status line en settings.json" -ForegroundColor Green
 
     if (-not $cfg.PSObject.Properties['mcpServers']) {
         $proyectosPath = ($ProjectsRoot -replace '\\','/')
@@ -680,7 +695,7 @@ interface:
 
     # Permisos de escritura — equivalente a permissions.allow de Claude Code
     $configPath = "$CodexHome\config.toml"
-    $configRaw  = if (Test-Path $configPath) { Get-Content $configPath -Raw } else { "" }
+    $configRaw  = if (Test-Path $configPath) { Get-Content $configPath -Raw -Encoding UTF8 } else { "" }
     if ($configRaw -notmatch '\[approvals\]') {
         $configRaw += "`n`n[approvals]`ndisable_for_tools = [`"write_file`", `"run_terminal_command`", `"apply_patch`"]"
         [System.IO.File]::WriteAllText($configPath, $configRaw, [System.Text.Encoding]::UTF8)
@@ -689,24 +704,9 @@ interface:
         Write-Host "  ~ permisos de escritura ya configurados" -ForegroundColor DarkGray
     }
 
-    # MCPs en config.toml — reemplazar TODAS las secciones [mcp_servers.*] con las canónicas
     Write-Host "  Configurando MCPs en config.toml..." -ForegroundColor Yellow
     $configPath = "$CodexHome\config.toml"
-    $configRaw  = if (Test-Path $configPath) { Get-Content $configPath -Raw } else { "" }
-
-    # Borrar todos los bloques [mcp_servers.*] existentes (incluyendo sus claves hasta el siguiente [)
-    $lines = $configRaw -split "`n"
-    $inMcpSection = $false
-    $cleanedLines = @()
-    foreach ($line in $lines) {
-        if ($line -match '^\[mcp_servers\.[^\]]+\]') {
-            $inMcpSection = $true
-        } elseif ($line -match '^\[') {
-            $inMcpSection = $false
-        }
-        if (-not $inMcpSection) { $cleanedLines += $line }
-    }
-    $configRaw = ($cleanedLines -join "`n").TrimEnd()
+    $configRaw  = if (Test-Path $configPath) { Get-Content $configPath -Raw -Encoding UTF8 } else { "" }
 
     # MCPs fijos — solo los que no dependen de mcp.env
     $mcpEntries = [ordered]@{
@@ -743,15 +743,46 @@ interface:
     }
     Write-Host "  $dbCount MCP(s) de datos detectados desde mcp.env (DBs + Redis)" -ForegroundColor DarkGray
 
+    # El token va como variable de entorno de usuario (la carga de mcp.env ya las define)
+    # para que el secreto no quede escrito en config.toml
+    $trackeoUrl = "https://ybxrkydqphwoilewpwrv.supabase.co/functions/v1/mcp"
+    if ($envVars["YALO_TRACKEO_TOKEN"]) {
+        $mcpEntries["yalo-trackeo"] = "url = `"$trackeoUrl`"`nbearer_token_env_var = `"YALO_TRACKEO_TOKEN`""
+    }
+    if ($envVars["YALO_TRACKEO_EMSULA_TOKEN"]) {
+        $mcpEntries["yalo-trackeo-emsula"] = "url = `"$trackeoUrl`"`nbearer_token_env_var = `"YALO_TRACKEO_EMSULA_TOKEN`""
+    }
+    $timerScript = Join-Path $ScriptDir "mcp-servers\yalo-trackeo-timer\index.js"
+    if (Test-Path $timerScript) {
+        $mcpEntries["yalo-trackeo-timer"] = "command = `"node`"`nargs = [`"$($timerScript -replace '\\','/')`"]"
+    }
+
+    # Solo se reemplazan los MCPs que gestiona este setup (y DBs viejas de mcp.env);
+    # los agregados a mano o por `codex mcp add` (ej. supabase) se conservan
+    $managed = @($mcpEntries.Keys) + @("engram", "resend", "yalo-trackeo", "yalo-trackeo-emsula", "yalo-trackeo-timer")
+    $lines = $configRaw -split "`n"
+    $inManaged = $false
+    $cleanedLines = @()
+    foreach ($line in $lines) {
+        if ($line -match '^\[mcp_servers\.([^\].]+)[\].]') {
+            $name = $matches[1].Trim('"')
+            $inManaged = ($managed -contains $name) -or ($name -match '^(pg|ss|redis)-')
+        } elseif ($line -match '^\[') {
+            $inManaged = $false
+        }
+        if (-not $inManaged) { $cleanedLines += $line }
+    }
+    $configRaw = ($cleanedLines -join "`n").TrimEnd()
+
     foreach ($name in $mcpEntries.Keys) {
         $configRaw += "`n`n[mcp_servers.$name]`n$($mcpEntries[$name])"
     }
     $configRaw | Set-Content $configPath -Encoding utf8
-    Write-Host "  OK → $($mcpEntries.Count) MCPs escritos (reemplazando configuración anterior)" -ForegroundColor Green
+    Write-Host "  OK → $($mcpEntries.Count) MCPs gestionados escritos (los demás se conservan)" -ForegroundColor Green
 
     # Plugins de Codex
     Write-Host "  Habilitando plugins de Codex..." -ForegroundColor Yellow
-    $configRaw = Get-Content $configPath -Raw
+    $configRaw = Get-Content $configPath -Raw -Encoding UTF8
     $codexPlugins = @(
         "codex-security@openai-curated",
         "slack@openai-curated"
@@ -778,15 +809,26 @@ interface:
     New-Item -ItemType Directory -Force $hooksDir | Out-Null
     Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "on-git-commit.ps1") (Join-Path $hooksDir "on-git-commit.ps1") -Force
     Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "on-git-push.ps1")   (Join-Path $hooksDir "on-git-push.ps1")   -Force
+    Copy-Item (Join-Path (Join-Path $ScriptDir "hooks") "guard-large-read.mjs") (Join-Path $hooksDir "guard-large-read.mjs") -Force
 
     $configRaw = [System.IO.File]::ReadAllText($configPath, [System.Text.Encoding]::UTF8)
 
-    # Remover bloques de hooks previos (schema viejo [[PostToolUse]] y nuevo [[hooks.*]])
-    $configRaw = $configRaw -replace '(?s)\r?\n\[\[PostToolUse\]\].*$', ''
-    $configRaw = $configRaw -replace '(?s)\r?\n\[\[Stop\]\].*$', ''
-    $configRaw = $configRaw -replace '(?s)\r?\n#? *─* *Hooks[^\n]*\r?\n\[\[hooks\..*$', ''
-    $configRaw = $configRaw -replace '(?s)\r?\n\[\[hooks\..*$', ''
-    $configRaw = $configRaw.TrimEnd()
+    # Quitar solo los bloques de hooks previos, linea por linea. Un regex hasta fin de
+    # archivo se llevaba los MCPs escritos arriba y las tablas [hooks.state] de confianza.
+    $lines = $configRaw -split "\r?\n"
+    $inHook = $false
+    $kept = @()
+    foreach ($line in $lines) {
+        if ($line -match '^\s*\[\[(hooks\.)?(PreToolUse|PostToolUse|SessionStart|Stop|UserPromptSubmit)') {
+            $inHook = $true
+            continue
+        } elseif ($line -match '^\s*\[') {
+            $inHook = $false
+        }
+        if ($line -match '^#.*Hooks \(equivalentes') { continue }
+        if (-not $inHook) { $kept += $line }
+    }
+    $configRaw = (($kept -join "`n") -replace "(\n){3,}", "`n`n").TrimEnd()
 
     # Activar el motor de hooks (apagado por default en Codex)
     if ($configRaw -notmatch '(?m)^\s*codex_hooks\s*=') {
@@ -807,13 +849,24 @@ interface:
     $syncUnix   = $syncWin -replace '\\', '/'
     $updWin     = "$ScriptDir\auto-update.ps1"
     $updUnix    = $updWin -replace '\\', '/'
+    $guardWin   = Join-Path $hooksDir "guard-large-read.mjs"
+    $guardUnix  = $guardWin -replace '\\', '/'
 
-    Write-Host "  Configurando hooks de Codex (PostToolUse + SessionStart + Stop)..." -ForegroundColor Yellow
+    Write-Host "  Configurando hooks de Codex (PreToolUse + PostToolUse + SessionStart + Stop)..." -ForegroundColor Yellow
 
+    # Comentario en ASCII: PS 5.1 relee el archivo como ANSI y cada corrida duplicaba el mojibake
     $hookBlock = @"
 
 
-# ─── Hooks (equivalentes a Claude Code, portados a Codex) ───
+# --- Hooks (equivalentes a Claude Code, portados a Codex) ---
+[[hooks.PreToolUse]]
+matcher = "^Bash`$"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command_windows = 'node "$guardWin"'
+command = 'node "$guardUnix"'
+timeout = 10
+statusMessage = "Revisando tamano de lectura..."
 [[hooks.PostToolUse]]
 matcher = "^Bash`$"
 [[hooks.PostToolUse.hooks]]
@@ -852,7 +905,7 @@ statusMessage = "Buscando updates..."
 "@
 
     $configRaw += $hookBlock
-    Write-Host "  OK → hooks configurados (PostToolUse Engram+push, SessionStart, Stop sync+update)" -ForegroundColor Green
+    Write-Host "  OK → hooks configurados (PreToolUse guard, PostToolUse Engram+push, SessionStart, Stop sync+update)" -ForegroundColor Green
     Write-Host "  ~ El resumen de sesion (Engram/Haiku) NO se porta: Codex no soporta hooks type=agent" -ForegroundColor DarkGray
     [System.IO.File]::WriteAllText($configPath, $configRaw, [System.Text.Encoding]::UTF8)
 
@@ -1260,6 +1313,27 @@ if ($InstallNaiCli -eq "yes") {
 }
 
 Write-Host ""
+
+# Respuestas guardadas para que auto-update.ps1 pueda redesplegar sin prompts
+# cuando cambian archivos del repo en esta misma máquina (no solo al bajar commits)
+$setupParams = [ordered]@{
+    UserDisplayName    = $UserDisplayName
+    ProjectsRoot       = $ProjectsRoot
+    UseEngram          = $UseEngram
+    InstallGraphify    = $InstallGraphify
+    InstallNaiCli      = $InstallNaiCli
+    InstallYaloSkills  = $InstallYaloSkills
+    InstallYaloPlugins = $InstallYaloPlugins
+}
+$setupParams | ConvertTo-Json | Set-Content (Join-Path $ScriptDir ".setup-params.json") -Encoding utf8
+$headActual = (git -C $ScriptDir rev-parse HEAD 2>$null)
+if ($headActual) {
+    foreach ($t in @("claude", "codex")) {
+        if ($Tool -eq $t -or $Tool -eq "both") {
+            $headActual.Trim() | Set-Content (Join-Path $ScriptDir ".last-setup-$t") -Encoding ascii
+        }
+    }
+}
 
 # ─────────────────────────────────────────────────────────────────────────────
 # RESUMEN

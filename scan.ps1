@@ -1,5 +1,5 @@
-# scan.ps1 — Barrido multi-repo del registry con salida compacta
-# Uso: .\scan.ps1 hoy | semana | pendientes | atras
+﻿# scan.ps1 — Barrido multi-repo del registry con salida compacta
+# Uso: .\scan.ps1 hoy [autor] | semana | pendientes | atras
 #      .\scan.ps1 autor "Nombre"
 #      .\scan.ps1 alias "yalo bo api"
 # Reemplaza los subagentes que usaba /scan: un solo proceso recorre los repos e imprime solo los que tienen algo.
@@ -35,7 +35,7 @@ $formato = '--format=%h %ad %an: %s'
 $hallazgos = foreach ($p in $proyectos) {
     $r = $p.Ruta
     $lineas = switch ($Modo) {
-        'hoy'        { git -C $r log --all --since=midnight $formato --date=short 2>$null }
+        'hoy'        { if ($Valor) { git -C $r log --all -i --author="$Valor" --since=midnight $formato --date=short 2>$null } else { git -C $r log --all --since=midnight $formato --date=short 2>$null } }
         'semana'     { git -C $r log --all --since='7 days ago' $formato --date=short 2>$null }
         'autor'      { git -C $r log --all -i --author="$Valor" --since='30 days ago' $formato --date=short 2>$null }
         'pendientes' {

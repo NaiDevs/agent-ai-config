@@ -24,6 +24,17 @@ Angular Frontend:
 - **Async**: siempre `async/await`. Nunca callbacks ni `.then()` encadenado (solo cuando es necesario).
 - **Logging**: nunca `console.log` — usar el logger del framework (Logger de NestJS, etc.).
 - **Comentarios**: solo comentar el POR QUÉ si no es obvio. No comentar qué hace el código.
+- **No agregar features extra**: exactamente lo que se pide.
+
+## Consumo de tokens
+
+- Git y checks de solo lectura: directo en un solo comando, nunca delegados a subagentes.
+- Archivos grandes (>40kB): ubicar con `rg -n` y leer solo el tramo. Un hook PreToolUse bloquea `cat`/`type`/`Get-Content` de archivos completos grandes.
+- Una sesión por tarea: las sesiones largas pagan todo el historial en cada turno.
+
+## Gestión de tareas
+
+- Las tareas viven en Yalo Trackeo (MCP `yalo-trackeo`, URLs `https://trackeo.yalo.tech/task/{ID}`). Ya no se usa Jira: no proponer tickets ni mapeos de Jira.
 
 ## Skills disponibles
 

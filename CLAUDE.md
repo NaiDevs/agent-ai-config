@@ -38,7 +38,7 @@ Usar `mem_save` PROACTIVAMENTE. No esperar que el usuario lo pida.
 
 ## Auto-activación de skills
 
-Invocar el skill correspondiente ANTES de responder. No esperar el slash command.
+Invocar el skill cuando se vaya a escribir, modificar o revisar código de ese stack — no esperar el slash command. Para preguntas cortas o conceptuales, responder sin cargarlo: cada skill suma miles de tokens que se repagan en cada turno.
 
 ### Frameworks y lenguajes
 | Si el usuario menciona... | Invocar |
@@ -87,7 +87,8 @@ Invocar el skill correspondiente ANTES de responder. No esperar el slash command
 | crear fe react / nuevo proyecto react / nueva app react / nueva app vite | `/nextjs` |
 | hacer commit / crear commit / mensaje de commit | `/commit` |
 | crear PR / pull request / abrir PR | `/pr` |
-| ticket Jira / epic / historia / tarea Jira / crear issue | `/jira` |
+| arrancar/cerrar tarea / registrar horas / timer / YACO-123 | `/tarea` (Yalo Trackeo; ya no se usa Jira) |
+| standup / qué hice hoy para reportar | `/standup` |
 | notificar / avisar / mandar mensaje Slack / DM / canal Slack | `/notify` |
 | abrir proyecto / activar workspace / ir a [alias] / status del repo | `/proyecto` |
 | qué cambió / qué hizo [persona] / commits de hoy / repos pendientes | `/scan` |
