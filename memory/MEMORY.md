@@ -38,3 +38,7 @@
 - [Bug pedidos offline CIMA](bug-cima-pedidos-offline.md) — 3 causas raíz: GET devuelve objeto mínimo para eliminados, PUT retorna payload del cliente en vez del server, getPedidosUpdate ignora Sync=0; fix pendiente en API y FE
 - [Cierre avanzado YALO POS — hallazgos y diseño](decision-yalo-pos-cierre-avanzado-diseno.md) — fondo apertura no entra al esperado (sobrante siempre = fondo); diseño falta diferencia por método + fondo; H1-H5 para Diseño, D1-D2 para dev
 - [URL Yalo Trackeo](reference-yalotrackeo-url.md) — https://trackeo.yalo.tech/task/{ID} (ej. YACO-704)
+- [Suscripciones: reglas de cobro](decision-suscripciones-cobro-reglas.md) — Stripe solo procesa pago; 5 reintentos, gracia por nivel (5/10/30/365), historial (2+ atrasos baja nivel), pausa nunca cancela, Enterprise acumulable (2026-12-17)
+- [Suscripciones: estado y pendientes](project-suscripciones-estado.md) — endpoints hechos, commits 63d37b4 y 47e4a7f, sus_cobros sin crear, decisiones A–F y R-01..R-14, cortes 1–4
+- [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
+- [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
