@@ -41,4 +41,5 @@
 - [Suscripciones: reglas de cobro](decision-suscripciones-cobro-reglas.md) — Stripe solo procesa pago; 5 reintentos, gracia por nivel (5/10/30/365), historial (2+ atrasos baja nivel), pausa nunca cancela, Enterprise acumulable (2026-12-17)
 - [Suscripciones: estado y pendientes](project-suscripciones-estado.md) — endpoints hechos, commits 63d37b4 y 47e4a7f, sus_cobros sin crear, decisiones A–F y R-01..R-14, cortes 1–4
 - [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
+- [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
