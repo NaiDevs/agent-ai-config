@@ -109,3 +109,4 @@
 - 2026-12-18 | micro-apps | commit | feat(app-rentas): agrega borradores de cobro por WhatsApp (main)
 - 2026-12-18 | micro-apps | commit | feat(app-rentas): simplifica los mensajes de WhatsApp (main)
 - 2026-12-18 | micro-apps | commit | feat(app-rentas): agrega recibos y estados de cuenta en PDF (main)
+- 2026-12-18 | micro-apps | commit | mejora(app-rentas): usa nombres claros en los PDF (main)
