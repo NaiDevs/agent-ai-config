@@ -106,3 +106,4 @@
 - 2026-12-12 | yalo-api-suscripciones | commit | tarea(controllers): traduce paths y tags/operationIds de controllers a espanol
 - 2026-12-13 | nai config | commit | feat(doctor): valida el registry de proyectos y corrige aliases rotos
 - 2026-12-13 | agent-ai-config | commit | feat(tokens): reduce el consumo en sesiones largas y repos grandes (master)
+- 2026-12-18 | micro-apps | commit | feat(app-rentas): agrega borradores de cobro por WhatsApp (main)
