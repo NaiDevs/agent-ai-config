@@ -111,3 +111,4 @@
 - 2026-12-18 | micro-apps | commit | feat(app-rentas): agrega recibos y estados de cuenta en PDF (main)
 - 2026-12-18 | micro-apps | commit | mejora(app-rentas): usa nombres claros en los PDF (main)
 - 2026-12-18 | micro-apps | commit | feat(app-rentas): agrega gastos y reportes financieros por espacio (main)
+- 2026-12-18 | micro-apps | commit | mejora(app-rentas): aclara el selector de gastos (main)
