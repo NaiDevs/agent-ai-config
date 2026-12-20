@@ -115,3 +115,4 @@
 - 2026-12-19 | micro-apps | commit | feat(app-rentas): agrega alertas de vencimiento de contratos (main)
 - 2026-12-19 | micro-apps | commit | mejora(app-rentas): simplifica acciones del espacio (main)
 - 2026-12-19 | micro-apps | commit | Simplificar navegaci├│n y formularios de RentPilot (main)
+- 2026-12-19 | micro-apps | commit | Mejorar opciones, montos y comprobantes en App Rentas (main)
