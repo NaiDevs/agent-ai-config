@@ -117,3 +117,4 @@
 - 2026-12-19 | micro-apps | commit | Simplificar navegaci├│n y formularios de RentPilot (main)
 - 2026-12-19 | micro-apps | commit | Mejorar opciones, montos y comprobantes en App Rentas (main)
 - 2026-12-19 | micro-apps | commit | Recuperar c├ímara para comprobantes de pago (main)
+- 2026-12-20 | micro-apps | commit | feat(bertuo): aplica marca y renombra carpeta de la app (main)
