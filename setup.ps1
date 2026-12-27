@@ -63,6 +63,10 @@ function Backup-File {
         $ts  = Get-Date -Format "yyyyMMdd-HHmmss"
         $bak = "$Path.bak-$ts"
         Copy-Item $Path $bak -Force
+        # Sin tope, cada corrida deja un .bak más (y los de settings.json arrastran credenciales viejas)
+        Get-ChildItem "$Path.bak-*" -ErrorAction SilentlyContinue |
+            Sort-Object Name -Descending | Select-Object -Skip 3 |
+            Remove-Item -Force -ErrorAction SilentlyContinue
         return $bak
     }
     return $null
