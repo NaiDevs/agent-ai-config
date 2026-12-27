@@ -43,4 +43,4 @@
 - [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
 - [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
-- [Nai bridge + mobile](project-nai-bridge-mobile.md) — nai-bridge (TLS/QR/chat/Yalo Brain) y nai-mobile (Flutter+SQLCipher); permisos brain.read/chat.use; pendientes de commit y toggle en app
+- [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27: la app de Claude + Remote Control cubren el chat móvil; queda nai-cli; respaldo zip
