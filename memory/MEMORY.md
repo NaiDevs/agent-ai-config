@@ -5,7 +5,7 @@
 - [Log de cambios](changes-log.md) — historial de commits y PRs por proyecto (auto-actualizado por /commit y /pr)
 - [Jira cithn.atlassian.net](reference-jira.md) — cloudId + mapping alias→key para YAL, YV, YALOAG, LBO, CBI, CC, UL, ED, CIT
 - [Config agent-config](setup-claude-config.md) — Repo portable de configuración, cómo sincronizar entre dispositivos
-- [Nai CLI como control plane](decision-nai-cli.md) — CLI único dentro de agent-ai-config para alternar Claude/Codex, resolver aliases, conservar sesiones y medir consumo
+- [Nai CLI (ELIMINADO)](decision-nai-cli.md) — borrado 2026-12-27 con bridge y mobile; no retomar sin razón nueva; respaldo zip
 - [Proyectos YALO](projects-yalo.md) — 22 subproyectos POS/pagos, aliases `yalo *`
 - [YALO POS app + API](projects-yalo-pos.md) — contexto técnico de YALO-FE-POS y YALO-API-POS
 - [Proyectos La Bodega](projects-labodega.md) — 10 subproyectos ecommerce, aliases `bodega *`
@@ -43,4 +43,4 @@
 - [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
 - [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
-- [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27: la app de Claude + Remote Control cubren el chat móvil; queda nai-cli; respaldo zip
+- [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27 junto con nai-cli; todo Nai descartado, respaldos zip en Proyectos/Nai
