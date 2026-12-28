@@ -1,4 +1,4 @@
-// Status line: modelo, % de contexto, límite de 5 h, tarea con timer y rama de git.
+// Status line: modelo, % de contexto, límites de 5 h y 7 d, tarea con timer y rama de git.
 // El % de contexto avisa cuándo conviene cortar la sesión: cada turno vuelve a pagar todo el historial.
 import { execFileSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
@@ -79,6 +79,9 @@ try {
 
   const cincoH = d.rate_limits?.five_hour?.used_percentage
   if (cincoH != null) partes.push(`${color(cincoH, 60, 85)}5h ${Math.round(cincoH)}%${RESET}`)
+
+  const sieteD = d.rate_limits?.seven_day?.used_percentage
+  if (sieteD != null) partes.push(`${color(sieteD, 60, 85)}7d ${Math.round(sieteD)}%${RESET}`)
 
   const tarea = segmentoTarea(dir)
   if (tarea) partes.push(tarea)
