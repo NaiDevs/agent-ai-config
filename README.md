@@ -293,31 +293,6 @@ No es necesario memorizar comandos. Frases como `mostrame el grafo de <alias>`, 
 
 ---
 
-## Nai CLI
-
-Nai es la terminal unificada para abrir un proyecto del registry y trabajar con Claude Code o Codex conservando sesiones, handoffs y métricas por proveedor.
-
-```powershell
-# setup.ps1 lo instala globalmente por defecto
-.\setup.ps1 -Tool both
-
-nai "yalo console"
-nai "yalo console" --claude
-nai "yalo console" --codex
-nai status
-nai list
-```
-
-Dentro de Nai se puede escribir `usá Claude`, `pasate a Codex`, `estado`, `proyectos`, `salir` o una solicitud normal. El estado local queda en `~/.nai/state.json`; no guarda credenciales.
-
-Durante cada tarea, Nai transmite el progreso de Claude o Codex en tiempo real: análisis, herramientas, comandos y archivos modificados. Debajo del prompt mantiene visible el modelo activo, los tokens acumulados y el porcentaje de contexto cuando el proveedor lo informa.
-
-El prompt admite pegado directo de imágenes con `Ctrl+V`, archivos arrastrados como rutas y el comando alternativo `pegar imagen [pedido]`.
-
-El código vive en `nai-cli/` y se puede validar de forma aislada con `npm test`.
-
----
-
 ## Convención de variables MCP
 
 Las variables en `mcp.env` siguen una convención que `setup.ps1` traduce automáticamente a MCPs:

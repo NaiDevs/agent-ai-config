@@ -141,12 +141,6 @@ Describe "Repo — archivos criticos" {
         $proyecto | Should -Match 'mostrame el grafo de yalo console'
         $proyecto | Should -Match 'grafo.*,.*grapho.*,.*graph.*,.*graphify'
     }
-    It "setup.ps1 instala Nai CLI" {
-        $setup = Get-Content "$ScriptDir\setup.ps1" -Raw -ErrorAction Stop
-        Test-Path "$ScriptDir\nai-cli\package.json" | Should -BeTrue
-        $setup | Should -Match 'InstallNaiCli'
-        $setup | Should -Match 'npmCli\.Source link'
-    }
 }
 
 Describe "Seguridad — secretos" {

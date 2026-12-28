@@ -16,8 +16,6 @@ hooks/on-session-stop.ps1
 tmp/
 temp/
 graphify-out/
-nai-cli/node_modules/
-nai-cli/dist/
 mcp-servers/**/node_modules/
 mcp-servers/**/dist/
 

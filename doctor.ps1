@@ -220,19 +220,6 @@ if (Get-Command engram -ErrorAction SilentlyContinue) {
 
 Write-Host ""
 
-# ─── Nai CLI ─────────────────────────────────────────────────────────────────
-Write-Host "[ Nai CLI ]" -ForegroundColor Blue
-
-$naiCommand = Get-Command nai -ErrorAction SilentlyContinue
-if ($naiCommand) {
-    $naiVersion = & $naiCommand.Source --version 2>$null
-    if ($LASTEXITCODE -eq 0 -and $naiVersion) { ok "$naiVersion" }
-    else { warn "Nai CLI está en PATH pero no pudo ejecutarse" }
-} else {
-    warn "Nai CLI no encontrado. Corre setup.ps1 o npm link dentro de nai-cli/."
-}
-
-Write-Host ""
 
 # ─── Graphify ────────────────────────────────────────────────────────────────
 Write-Host "[ Graphify ]" -ForegroundColor Blue

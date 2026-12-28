@@ -11,7 +11,6 @@
 #   .\setup.ps1 -UserDisplayName "María"                 → nombre del usuario (sin preguntar)
 #   .\setup.ps1 -UseEngram yes|no                        → engram (sin preguntar)
 #   .\setup.ps1 -InstallGraphify yes|no                  → Graphify + skill oficial (sin preguntar)
-#   .\setup.ps1 -InstallNaiCli yes|no                    → comando global nai (default: yes)
 #   .\setup.ps1 -InstallYaloPlugins yes|no               → MCP de lectura YALO POS (default: yes)
 #   .\setup.ps1 -SkipRegistryOverwrite                   → no sobreescribir projects-registry.md
 
@@ -24,8 +23,6 @@ param(
     [string]$UseEngram   = "",
     [ValidateSet("","yes","no")]
     [string]$InstallGraphify = "",
-    [ValidateSet("yes","no")]
-    [string]$InstallNaiCli = "yes",
     [switch]$SkipRegistryOverwrite,
     [ValidateSet("","yes","no")]
     [string]$InstallYaloSkills = "",
@@ -221,7 +218,6 @@ Write-Host "  Proyectos    : $ProjectsRoot" -ForegroundColor Cyan
 Write-Host "  Registry     : $(if ($SkipRegistryOverwrite) { 'conservar el tuyo' } else { 'copiar plantilla' })" -ForegroundColor Cyan
 Write-Host "  Engram       : $UseEngram" -ForegroundColor Cyan
 Write-Host "  Graphify     : $InstallGraphify" -ForegroundColor Cyan
-Write-Host "  Nai CLI      : $InstallNaiCli" -ForegroundColor Cyan
 Write-Host "  YALO Skills  : $InstallYaloSkills" -ForegroundColor Cyan
 Write-Host "  YALO Plugins : $InstallYaloPlugins" -ForegroundColor Cyan
 Write-Host ""
@@ -988,52 +984,6 @@ if ($hasGraphify) {
 }
 
 # ─────────────────────────────────────────────────────────────────────────────
-# FASE 3.7 — Nai CLI: compilar y registrar el comando global
-# ─────────────────────────────────────────────────────────────────────────────
-$naiCliInstalado = $false
-if ($InstallNaiCli -eq "yes") {
-    Write-Host ""
-    Write-Host "[ 3.7 ] Instalando Nai CLI..." -ForegroundColor Yellow
-    $naiCliDir = Join-Path $ScriptDir "nai-cli"
-    $npmNombre = if ($IsWin) { "npm.cmd" } else { "npm" }
-    $npmCli = Get-Command $npmNombre -ErrorAction SilentlyContinue
-
-    if (-not (Test-Path (Join-Path $naiCliDir "package.json"))) {
-        Write-Host "  ! nai-cli/package.json no encontrado" -ForegroundColor Yellow
-    } elseif (-not $npmCli) {
-        Write-Host "  ! npm no encontrado; Nai CLI no pudo instalarse" -ForegroundColor Yellow
-    } else {
-        Push-Location $naiCliDir
-        try {
-            & $npmCli.Source install --no-audit --no-fund
-            if ($LASTEXITCODE -eq 0) {
-                & $npmCli.Source link
-                $naiCliInstalado = ($LASTEXITCODE -eq 0)
-                if ($naiCliInstalado -and $IsWin) {
-                    $npmPrefix = (& $npmCli.Source prefix -g | Select-Object -First 1).Trim()
-                    $naiPs1 = Join-Path $npmPrefix "nai.ps1"
-                    $naiPs1Deshabilitado = Join-Path $npmPrefix "nai.ps1.disabled"
-                    if ((Split-Path -Leaf $naiPs1) -eq "nai.ps1" -and (Test-Path -LiteralPath $naiPs1)) {
-                        Move-Item -LiteralPath $naiPs1 -Destination $naiPs1Deshabilitado -Force
-                    }
-                }
-            }
-        } finally {
-            Pop-Location
-        }
-
-        if ($naiCliInstalado) {
-            Write-Host "  OK → comando nai instalado globalmente" -ForegroundColor Green
-        } else {
-            Write-Host "  ! Nai CLI no pudo instalarse" -ForegroundColor Yellow
-        }
-    }
-} else {
-    Write-Host ""
-    Write-Host "[ 3.7 ] Nai CLI — omitido" -ForegroundColor DarkGray
-}
-
-# ─────────────────────────────────────────────────────────────────────────────
 # FASE 4 — Engram compartido (si está disponible)
 # ─────────────────────────────────────────────────────────────────────────────
 if ($hasEngram -and $installClaude -and $installCodex) {
@@ -1309,13 +1259,6 @@ if ($InstallGraphify -eq "yes") {
     else                     { & $bad "Graphify no encontrado — instala uv y vuelve a correr setup.ps1" }
 }
 
-# Nai CLI
-if ($InstallNaiCli -eq "yes") {
-    $naiCommand = Get-Command nai -ErrorAction SilentlyContinue
-    if ($naiCommand) { & $ok "Nai CLI disponible" }
-    else             { & $bad "Nai CLI no encontrado — vuelve a correr setup.ps1" }
-}
-
 Write-Host ""
 
 # Respuestas guardadas para que auto-update.ps1 pueda redesplegar sin prompts
@@ -1325,7 +1268,6 @@ $setupParams = [ordered]@{
     ProjectsRoot       = $ProjectsRoot
     UseEngram          = $UseEngram
     InstallGraphify    = $InstallGraphify
-    InstallNaiCli      = $InstallNaiCli
     InstallYaloSkills  = $InstallYaloSkills
     InstallYaloPlugins = $InstallYaloPlugins
 }
@@ -1349,7 +1291,6 @@ Write-Host "╚═════════════════════�
 Write-Host ""
 if ($installClaude) { Write-Host "  Claude Code → ~/.claude/commands/ | ~/.claude/settings.json" -ForegroundColor Blue }
 if ($installCodex)  { Write-Host "  Codex       → ~/.codex/skills/    | ~/.codex/config.toml"    -ForegroundColor Magenta }
-if ($naiCliInstalado) { Write-Host "  Nai CLI     → comando global nai" -ForegroundColor Cyan }
 Write-Host ""
 Write-Host "  Próximos pasos:"
 if (-not (Test-Path "$ScriptDir\mcp.env")) {

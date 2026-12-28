@@ -6,11 +6,10 @@ Todos los cambios notables siguen [Keep a Changelog](https://keepachangelog.com/
 
 ## [Unreleased]
 
+### Eliminado
+- `nai-cli/` (comando global `nai`), junto con su instalación en `setup.ps1`, el parámetro `-InstallNaiCli`, su chequeo en `doctor.ps1` y su sección del README: el uso directo de `claude` y `codex` cubre el caso
+
 ### Agregado
-- `nai-cli/` — terminal unificada para cambiar entre Claude Code y Codex, resolver aliases, conservar handoffs y mostrar consumo por proveedor
-- Instalación global del comando `nai` desde `setup.ps1` y validación en `doctor.ps1`
-- Interfaz visual de Nai CLI con cabecera ASCII de Saturno, colores, progreso en vivo de comandos/herramientas, modelo, consumo de tokens y barras de contexto
-- Imágenes en Nai CLI mediante `Ctrl+V`, archivos arrastrados al prompt o capturas tomadas directamente del portapapeles de Windows
 - Integración de Graphify con aliases de `projects-registry.md` mediante `proyecto grafo`, `proyecto grafo abrir` y `proyecto grafo consulta`
 - Detección de lenguaje natural para solicitudes como `mostrame el grafo de yalo console`, incluyendo las variantes `grafo`, `grapho`, `graph` y `graphify`
 - Integración opcional de Graphify en `setup.ps1`, con instalación mediante `uv` y registro de su skill oficial en Claude Code y Codex
