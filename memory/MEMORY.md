@@ -44,3 +44,4 @@
 - [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
 - [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27 junto con nai-cli; todo Nai descartado, respaldos zip en Proyectos/Nai
+- [Pruebas siempre con dev](feedback-pruebas-siempre-con-dev.md) — E2E de Stripe/pagos con secretos dev/* y sk_test, nunca prod; BD efímera en Docker
