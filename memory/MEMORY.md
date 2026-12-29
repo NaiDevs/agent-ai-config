@@ -45,3 +45,4 @@
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
 - [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27 junto con nai-cli; todo Nai descartado, respaldos zip en Proyectos/Nai
 - [Pruebas siempre con dev](feedback-pruebas-siempre-con-dev.md) — E2E de Stripe/pagos con secretos dev/* y sk_test, nunca prod; BD efímera en Docker
+- [No enviar mensajes](feedback-no-enviar-mensajes.md) — desde 2026-12-29 no mandar mensajes a nadie por Slack/correo salvo que lo pida en ese momento
