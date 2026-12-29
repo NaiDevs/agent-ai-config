@@ -39,7 +39,7 @@
 - [Cierre avanzado YALO POS — hallazgos y diseño](decision-yalo-pos-cierre-avanzado-diseno.md) — fondo apertura no entra al esperado (sobrante siempre = fondo); diseño falta diferencia por método + fondo; H1-H5 para Diseño, D1-D2 para dev
 - [URL Yalo Trackeo](reference-yalotrackeo-url.md) — https://trackeo.yalo.tech/task/{ID} (ej. YACO-704)
 - [Suscripciones: reglas de cobro](decision-suscripciones-cobro-reglas.md) — Stripe solo procesa pago; 5 reintentos, gracia por nivel (5/10/30/365), historial (2+ atrasos baja nivel), pausa nunca cancela, Enterprise acumulable (2026-12-17)
-- [Suscripciones: estado y pendientes](project-suscripciones-estado.md) — 2026-12-23: productos desde Stripe validados en local; lista de pendientes (despliegue, hallazgos de seguridad, webhooks de suscripción/factura, plan de Carlos)
+- [Suscripciones: estado y pendientes](project-suscripciones-estado.md) — 2026-12-29: anticipados, prórrogas, renovación, cambio de plan y gracia hechos en ramas feat/naidelyn/suscripciones; URGENTE bug anual→mensual en main; 8 decisiones pendientes; no subir hasta que ella diga
 - [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
 - [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
