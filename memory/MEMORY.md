@@ -42,6 +42,7 @@
 - [Suscripciones: estado y pendientes](project-suscripciones-estado.md) — 2026-12-29: anticipados, prórrogas, renovación, cambio de plan y gracia hechos en ramas feat/naidelyn/suscripciones; URGENTE bug anual→mensual en main; 8 decisiones pendientes; no subir hasta que ella diga
 - [Suscripciones: preferencias](feedback-suscripciones-preferencias.md) — decisiones al DM, no tocar repos BO, no guardar SQL en repo, esprueba ≠ período gratis, reglas antes que código
 - [Suscripciones: feedback Gabriela 12-18](decision-suscripciones-feedback-gabriela-2026-12-18.md) — quieren híbrido con Stripe (suscripciones+reintentos) y no bloquear POS en pago pendiente (cierre de caja + ventana de horas); esperar plan de Carlos
+- [Suscripciones: reglas de factura fiscal](decision-suscripciones-reglas-factura-fiscal.md) — 2026-12-30: saldo a favor = descuento, tasa del día de pago, anticipado se factura en su mes, mes gratis no se factura; contracargos sin decidir
 - [Yalo Brain y PDFs de marca](reference-yalo-brain-pdf-marca.md) — repo Yalo-Technologies/yalo-brain, guía 08 de PDF/PRD, Plus Jakarta Sans, logos de Cobro
 - [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27 junto con nai-cli; todo Nai descartado, respaldos zip en Proyectos/Nai
 - [Pruebas siempre con dev](feedback-pruebas-siempre-con-dev.md) — E2E de Stripe/pagos con secretos dev/* y sk_test, nunca prod; BD efímera en Docker
