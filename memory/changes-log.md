@@ -118,3 +118,6 @@
 - 2026-12-19 | micro-apps | commit | Mejorar opciones, montos y comprobantes en App Rentas (main)
 - 2026-12-19 | micro-apps | commit | Recuperar c├ímara para comprobantes de pago (main)
 - 2026-12-20 | micro-apps | commit | feat(bertuo): aplica marca y renombra carpeta de la app (main)
+- 2026-12-30 | bodega boapi | pr | Pasa a producción ciudades por tienda, lives y cobertura (#9)
+- 2026-12-30 | bodega bo | pr | Pasa a producción ciudad por tienda y publicación de lives (#9)
+- 2026-12-30 | bodega ecommerce | pr | Pasa a producción ciudades, stock oculto y lives (#20)
