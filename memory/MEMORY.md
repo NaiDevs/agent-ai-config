@@ -47,3 +47,4 @@
 - [Nai bridge + mobile (DESCARTADOS)](project-nai-bridge-mobile.md) — borrados 2026-12-27 junto con nai-cli; todo Nai descartado, respaldos zip en Proyectos/Nai
 - [Pruebas siempre con dev](feedback-pruebas-siempre-con-dev.md) — E2E de Stripe/pagos con secretos dev/* y sk_test, nunca prod; BD efímera en Docker
 - [No enviar mensajes](feedback-no-enviar-mensajes.md) — desde 2026-12-29 no mandar mensajes a nadie por Slack/correo salvo que lo pida en ese momento
+- [CPA reinicio del correlativo](decision-cpa-reinicio-correlativo.md) — UPDATE manual el 1 de enero (Anio + UltimoCorrelativo + desactivar editados), validar siguiente número antes del COMMIT; sin ejecutar, falta leer SP Revision_Correlativos
