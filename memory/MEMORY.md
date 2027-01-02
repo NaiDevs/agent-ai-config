@@ -48,4 +48,4 @@
 - [Pruebas siempre con dev](feedback-pruebas-siempre-con-dev.md) — E2E de Stripe/pagos con secretos dev/* y sk_test, nunca prod; BD efímera en Docker
 - [No enviar mensajes](feedback-no-enviar-mensajes.md) — desde 2026-12-29 no mandar mensajes a nadie por Slack/correo salvo que lo pida en ese momento
 - [CPA reinicio del correlativo](decision-cpa-reinicio-correlativo.md) — UPDATE manual el 1 de enero (Anio + UltimoCorrelativo + desactivar editados), validar siguiente número antes del COMMIT; sin ejecutar, falta leer SP Revision_Correlativos
-- [NaiDevs productos digitales](project-naidevs-productos-digitales.md) — 4 productos preparados sin publicar (2027-01-01), Skill y bundle esperan a Gumroad; código en repos/naidevs-digital-products, ZIP en Nai/productos
+- [NaiDevs productos digitales](project-naidevs-productos-digitales.md) — 10 productos: 4 publicados en Gumroad, 6 de la segunda tanda listos sin publicar (2027-01-01); rama feat/segunda-tanda sin push; ZIP en Nai/productos
